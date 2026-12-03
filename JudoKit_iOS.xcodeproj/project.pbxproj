@@ -405,8 +405,8 @@
 		44F8C71C304ED1B600100B15 /* JPDsCertificateProvider.h in Headers */ = {isa = PBXBuildFile; fileRef = 44F8C706304ED1B600100B15 /* JPDsCertificateProvider.h */; };
 		44F8C71D304ED1B600100B15 /* JPDsCertificateRepository.h in Headers */ = {isa = PBXBuildFile; fileRef = 44F8C709304ED1B600100B15 /* JPDsCertificateRepository.h */; };
 		44F8C71E304ED1B600100B15 /* JPDsCertificatesCacheStore.h in Headers */ = {isa = PBXBuildFile; fileRef = 44F8C70C304ED1B600100B15 /* JPDsCertificatesCacheStore.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		44F8C71F304ED1B600100B15 /* JPDsCertificateEntry.h in Headers */ = {isa = PBXBuildFile; fileRef = 44F8C70F304ED1B600100B15 /* JPDsCertificateEntry.h */; };
-		44F8C720304ED1B600100B15 /* JPDsCertificatesResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 44F8C712304ED1B600100B15 /* JPDsCertificatesResponse.h */; };
+		44F8C71F304ED1B600100B15 /* JPDsCertificateEntry.h in Headers */ = {isa = PBXBuildFile; fileRef = 44F8C70F304ED1B600100B15 /* JPDsCertificateEntry.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		44F8C720304ED1B600100B15 /* JPDsCertificatesResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 44F8C712304ED1B600100B15 /* JPDsCertificatesResponse.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		44F8C723304ED56F00100B15 /* JPDsCertificateEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F8C722304ED56F00100B15 /* JPDsCertificateEntryTests.swift */; };
 		44F8C725304ED58100100B15 /* JPDsCertificatesResponseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F8C724304ED58100100B15 /* JPDsCertificatesResponseTests.swift */; };
 		44F8C727304ED59C00100B15 /* JPDsCertificatesCacheStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44F8C726304ED59C00100B15 /* JPDsCertificatesCacheStoreTests.swift */; };
