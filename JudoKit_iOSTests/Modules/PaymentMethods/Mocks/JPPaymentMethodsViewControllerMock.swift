@@ -46,7 +46,7 @@ import Foundation
         }
     }
     
-    func _jp_displayAlert(withTitle title: String?, andError error: Error) {
+    override func _jp_displayAlert(withTitle title: String?, andError error: Error) {
 
     }
 
