@@ -37,7 +37,7 @@ jobs:
 
         api = "https://api.github.com/repos/%s/actions" % os.environ["GITHUB_REPOSITORY"]
         run = "%s/runs/%s/attempts/%s/jobs?per_page=100" % (api, os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
-        lines = ["## Maestro results", "", "| Tests | Result | Flows passed | Report |", "| --- | --- | --- | --- |"]
+        rows = []
         for job in json.loads(get(run))["jobs"]:
             if not job["name"].endswith("/ maestro_tests"):
                 continue
@@ -48,7 +48,8 @@ jobs:
             links = " ".join("[report](https://testresults.opnf.net/%s)" % r for r in reports) or "none"
             label = re.match(r"opnf-test-results/maestro/[^/]+/([^/]+)/[^/]+/[^/]+/([^/]+)", reports[0]) if reports else None
             name = " ".join(label.groups()) if label else job["name"]
-            lines.append("| %s | %s | %s | %s |" % (name, job["conclusion"], flows, links))
+            rows.append("| %s | %s | %s | %s |" % (name, job["conclusion"], flows, links))
+        lines = ["## Maestro results", "", "| Tests | Result | Flows passed | Report |", "| --- | --- | --- | --- |"] + sorted(rows)
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write("\n".join(lines) + "\n")
         EOF
