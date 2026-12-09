@@ -19,3 +19,7 @@ jobs:
     secrets: inherit
     with:
       fastlane_options: '{"flavors":"obj-c","environment":"production","test_plan_suffix":"Smoke"}'
+  test_sample_apps_maestro:
+    uses: ./.github/workflows/test-sample-apps-maestro.yml
+    needs: publish_sample_apps
+    secrets: inherit
