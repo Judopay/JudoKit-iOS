@@ -30,35 +30,34 @@
     return [NSFileManager.defaultManager fileExistsAtPath:@"/private/var/lib/apt/"];
 }
 
-+ (UIViewController *)_jp_topMostViewController {
++ (UIWindow *)_jp_keyWindow {
     UIWindow *keyWindow = nil;
 
-    if (@available(iOS 13.0, *)) {
-        // Find the active foreground scene with a key window
-        NSPredicate *applicationWindowScenesPredicate = [NSPredicate predicateWithFormat:@"class == %@ AND session.role == %@", UIWindowScene.class, UIWindowSceneSessionRoleApplication];
-        NSPredicate *foregroundActiveMatchingScenesPredicate = [NSPredicate predicateWithFormat:@"activationState == %d", UISceneActivationStateForegroundActive];
-        NSPredicate *keyWindowPredicate = [NSPredicate predicateWithFormat:@"isKeyWindow == YES"];
+    // Find the active foreground scene with a key window
+    NSPredicate *applicationWindowScenesPredicate = [NSPredicate predicateWithFormat:@"class == %@ AND session.role == %@", UIWindowScene.class, UIWindowSceneSessionRoleApplication];
+    NSPredicate *foregroundActiveMatchingScenesPredicate = [NSPredicate predicateWithFormat:@"activationState == %d", UISceneActivationStateForegroundActive];
+    NSPredicate *keyWindowPredicate = [NSPredicate predicateWithFormat:@"isKeyWindow == YES"];
 
-        NSSet<UIWindowScene *> *applicationWindowScenes = (NSSet<UIWindowScene *> *)[UIApplication.sharedApplication.connectedScenes filteredSetUsingPredicate:applicationWindowScenesPredicate];
-        NSSet<UIWindowScene *> *foregroundActiveMatchingScenes = [applicationWindowScenes filteredSetUsingPredicate:foregroundActiveMatchingScenesPredicate];
-        // When host app is moving from background to foreground and atempts to present a view controller at the same time,
-        // the foregroundActiveMatchingScenes will be empty since the activationState of the scene will be UISceneActivationStateBackground,
-        // so we fallback to applicationWindowScenes to attempt to find a key window to present the view controller on.
-        NSSet<UIWindowScene *> *scenes = foregroundActiveMatchingScenes.count > 0 ? foregroundActiveMatchingScenes : applicationWindowScenes;
+    NSSet<UIWindowScene *> *applicationWindowScenes = (NSSet<UIWindowScene *> *)[UIApplication.sharedApplication.connectedScenes filteredSetUsingPredicate:applicationWindowScenesPredicate];
+    NSSet<UIWindowScene *> *foregroundActiveMatchingScenes = [applicationWindowScenes filteredSetUsingPredicate:foregroundActiveMatchingScenesPredicate];
+    // When host app is moving from background to foreground and atempts to present a view controller at the same time,
+    // the foregroundActiveMatchingScenes will be empty since the activationState of the scene will be UISceneActivationStateBackground,
+    // so we fallback to applicationWindowScenes to attempt to find a key window to present the view controller on.
+    NSSet<UIWindowScene *> *scenes = foregroundActiveMatchingScenes.count > 0 ? foregroundActiveMatchingScenes : applicationWindowScenes;
 
-        for (UIWindowScene *windowScene in scenes) {
-            NSArray<UIWindow *> *keyWindows = [windowScene.windows filteredArrayUsingPredicate:keyWindowPredicate];
-            if (keyWindows.count > 0) {
-                keyWindow = keyWindows.firstObject;
-                break;
-            }
+    for (UIWindowScene *windowScene in scenes) {
+        NSArray<UIWindow *> *keyWindows = [windowScene.windows filteredArrayUsingPredicate:keyWindowPredicate];
+        if (keyWindows.count > 0) {
+            keyWindow = keyWindows.firstObject;
+            break;
         }
-    } else {
-        keyWindow = UIApplication.sharedApplication.keyWindow;
     }
 
-    UIViewController *rootViewController = keyWindow.rootViewController;
-    return [self _jp_visibleViewControllerFrom:rootViewController];
+    return keyWindow;
+}
+
++ (UIViewController *)_jp_topMostViewController {
+    return [self _jp_visibleViewControllerFrom:self._jp_keyWindow.rootViewController];
 }
 
 + (UIViewController *)_jp_visibleViewControllerFrom:(UIViewController *)vc {

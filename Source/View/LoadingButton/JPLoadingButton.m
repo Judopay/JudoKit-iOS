@@ -83,7 +83,8 @@
 
 - (UIActivityIndicatorView *)activityIndicator {
     if (!_activityIndicator) {
-        _activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhite];
+        _activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
+        _activityIndicator.color = UIColor.whiteColor;
         _activityIndicator.translatesAutoresizingMaskIntoConstraints = NO;
         _activityIndicator.hidesWhenStopped = YES;
     }

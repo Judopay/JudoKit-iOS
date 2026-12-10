@@ -27,6 +27,7 @@
 		0777B9F9247BC9BB00867B9F /* SDKInfoTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9AA247BC9BB00867B9F /* SDKInfoTest.swift */; };
 		0777B9FA247BC9BB00867B9F /* JPContactInformationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9AC247BC9BB00867B9F /* JPContactInformationTest.swift */; };
 		0777B9FB247BC9BB00867B9F /* JPCardStorageTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9AE247BC9BB00867B9F /* JPCardStorageTest.swift */; };
+		7A7A6527785582B209D435E3 /* JPKeychainServiceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2C587857D7BED936E287B4 /* JPKeychainServiceTest.swift */; };
 		0777B9FC247BC9BB00867B9F /* UIImageAdditionsTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9B1247BC9BB00867B9F /* UIImageAdditionsTest.swift */; };
 		0777B9FD247BC9BB00867B9F /* UIApplicationAdditionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9B3247BC9BB00867B9F /* UIApplicationAdditionsTests.swift */; };
 		0777B9FE247BC9BB00867B9F /* NSBundleAdditionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9B5247BC9BB00867B9F /* NSBundleAdditionsTests.swift */; };
@@ -541,6 +542,7 @@
 		0777B9AA247BC9BB00867B9F /* SDKInfoTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SDKInfoTest.swift; sourceTree = "<group>"; };
 		0777B9AC247BC9BB00867B9F /* JPContactInformationTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JPContactInformationTest.swift; sourceTree = "<group>"; };
 		0777B9AE247BC9BB00867B9F /* JPCardStorageTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JPCardStorageTest.swift; sourceTree = "<group>"; };
+		BD2C587857D7BED936E287B4 /* JPKeychainServiceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JPKeychainServiceTest.swift; sourceTree = "<group>"; };
 		0777B9B1247BC9BB00867B9F /* UIImageAdditionsTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIImageAdditionsTest.swift; sourceTree = "<group>"; };
 		0777B9B3247BC9BB00867B9F /* UIApplicationAdditionsTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIApplicationAdditionsTests.swift; sourceTree = "<group>"; };
 		0777B9B5247BC9BB00867B9F /* NSBundleAdditionsTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSBundleAdditionsTests.swift; sourceTree = "<group>"; };
@@ -1231,6 +1233,7 @@
 			isa = PBXGroup;
 			children = (
 				0777B9AE247BC9BB00867B9F /* JPCardStorageTest.swift */,
+				BD2C587857D7BED936E287B4 /* JPKeychainServiceTest.swift */,
 			);
 			path = CardStorage;
 			sourceTree = "<group>";
@@ -4005,6 +4008,7 @@
 				44F8C725304ED58100100B15 /* JPDsCertificatesResponseTests.swift in Sources */,
 				446A946A2E3169F400BAC4F8 /* Helpers.swift in Sources */,
 				0777B9FB247BC9BB00867B9F /* JPCardStorageTest.swift in Sources */,
+				7A7A6527785582B209D435E3 /* JPKeychainServiceTest.swift in Sources */,
 				0777BA12247BC9BB00867B9F /* JPPaymentMethodsInteractorMock.swift in Sources */,
 				30D3640E24B873790029BC86 /* UIColorAdditionsTest.swift in Sources */,
 				44F8C723304ED56F00100B15 /* JPDsCertificateEntryTests.swift in Sources */,

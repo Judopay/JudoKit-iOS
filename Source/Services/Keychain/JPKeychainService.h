@@ -53,4 +53,22 @@
  */
 + (BOOL)deleteObjectForKey:(NSString *)key;
 
+/**
+ * Archives an object the way saveObject:forKey: stores it, using secure coding
+ *
+ * @param object - an array, dictionary, string or number, or a collection of those
+ *
+ * @returns the archived data, or nil if the object cannot be archived securely
+ */
++ (NSData *)archivedDataWithObject:(id)object;
+
+/**
+ * Unarchives data the way getObjectForKey: reads it, including data archived by earlier SDK versions
+ *
+ * @param data - the archived data
+ *
+ * @returns the unarchived object, or nil if the data cannot be unarchived securely
+ */
++ (id)objectWithArchivedData:(NSData *)data;
+
 @end

@@ -34,6 +34,12 @@
 /**
  * A method that returns the top most instance of UIViewController displayed on the screen
  */
+/**
+ * The key window of the foreground scene, falling back to any application scene while the app is
+ * still moving to the foreground.
+ */
++ (UIWindow *)_jp_keyWindow;
+
 + (UIViewController *)_jp_topMostViewController;
 
 @end

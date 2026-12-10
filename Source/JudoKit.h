@@ -42,8 +42,8 @@
 @property (nonatomic, strong, nullable) JPSubProductInfo *subProductInfo;
 @property (nonatomic, strong, nonnull) id<JPAuthorization> authorization;
 
-- (nullable instancetype)init NS_UNAVAILABLE;
-- (nullable instancetype)new NS_UNAVAILABLE;
+- (nonnull instancetype)init NS_UNAVAILABLE;
++ (nonnull instancetype)new NS_UNAVAILABLE;
 
 /**
  * Designated initializer that returns a configured JudoKit instance.
