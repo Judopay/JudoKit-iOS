@@ -4,6 +4,11 @@ on:
   schedule:
   - cron: "0 6 * * 1-5"
   workflow_dispatch:
+    inputs:
+      slack:
+        description: Post the results to Slack
+        type: boolean
+        default: false
 jobs:
   ios:
     uses: ./.github/workflows/test-sample-apps-maestro.yml
@@ -25,6 +30,8 @@ jobs:
     - name: Summarise Results
       env:
         GH_TOKEN: ${{ github.token }}
+        POST_TO_SLACK: ${{ github.event_name == 'schedule' || inputs.slack }}
+        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_DEV_NOTIFICATIONS }}
       run: |
         python3 - <<'EOF'
         import json, os, re, urllib.request
@@ -37,19 +44,36 @@ jobs:
 
         api = "https://api.github.com/repos/%s/actions" % os.environ["GITHUB_REPOSITORY"]
         run = "%s/runs/%s/attempts/%s/jobs?per_page=100" % (api, os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
-        rows = []
+        results = []
         for job in json.loads(get(run))["jobs"]:
             if not job["name"].endswith("/ maestro_tests"):
                 continue
             log = re.sub(r"\x1b\[[0-9;]*m", "", get("%s/jobs/%d/logs" % (api, job["id"])))
             counts = [tuple(map(int, m)) for m in re.findall(r"Flows: (\d+) • Passed: (\d+) • Failed: (\d+)", log)]
             reports = sorted(set(re.findall(r" to gs://(opnf-test-results/maestro/\S+/report\.html)", log)))
-            flows = "%d of %d" % (sum(c[1] for c in counts), sum(c[0] for c in counts)) if counts else "no result"
-            links = " ".join("[report](https://testresults.opnf.net/%s)" % r for r in reports) or "none"
+            flows = "%d of %d" % (sum(c[1] for c in counts), sum(c[0] for c in counts)) if counts else None
+            urls = ["https://testresults.opnf.net/" + r for r in reports]
             label = re.match(r"opnf-test-results/maestro/[^/]+/([^/]+)/[^/]+/[^/]+/([^/]+)", reports[0]) if reports else None
             name = " ".join(label.groups()) if label else job["name"]
-            rows.append("| %s | %s | %s | %s |" % (name, job["conclusion"], flows, links))
-        lines = ["## Maestro results", "", "| Tests | Result | Flows passed | Report |", "| --- | --- | --- | --- |"] + sorted(rows)
+            results.append((name, job["conclusion"], flows, urls))
+        results.sort()
+        lines = ["## Maestro results", "", "| Tests | Result | Flows passed | Report |", "| --- | --- | --- | --- |"]
+        lines += ["| %s | %s | %s | %s |" % (n, c, f or "no result", " ".join("[report](%s)" % u for u in urls) or "none") for n, c, f, urls in results]
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write("\n".join(lines) + "\n")
+
+        if os.environ["POST_TO_SLACK"] != "true":
+            raise SystemExit
+        if not os.environ["SLACK_WEBHOOK"]:
+            print("No Slack webhook secret, not posting")
+            raise SystemExit
+        icons = {"success": ":white_check_mark:", "failure": ":x:"}
+        run_url = "%s/%s/actions/runs/%s" % (os.environ["GITHUB_SERVER_URL"], os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_ID"])
+        text = "\n".join(["*Daily Maestro tests* (<%s|run>)" % run_url] + [
+            "%s %s: %s %s" % (icons.get(c, ":warning:"), n, "%s flows passed" % f if f else "no result", " ".join("<%s|report>" % u for u in urls))
+            for n, c, f, urls in results])
+        req = urllib.request.Request(os.environ["SLACK_WEBHOOK"], json.dumps({"text": text, "unfurl_links": False}).encode(),
+                                     {"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            print("Posted to Slack:", r.status)
         EOF
