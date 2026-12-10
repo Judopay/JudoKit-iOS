@@ -233,11 +233,6 @@ class SampleApp
     File.file?(plist_path) ? plist_path : nil
   end
 
-  def podfile
-    podfile_path = "#{@path}/Podfile"
-    File.file?(podfile_path) ? podfile_path : nil
-  end
-
   def scheme
     File.basename(@path)
   end
@@ -254,10 +249,5 @@ class SampleApp
   def unit_test_scheme
     unit_test_scheme = "#{scheme}Tests"
     File.directory?("#{@path}/#{unit_test_scheme}") ? unit_test_scheme : nil
-  end
-
-  def workspace
-    workspace_path = "#{@path}/#{scheme}.xcworkspace"
-    File.directory?(workspace_path) ? workspace_path : nil
   end
 end

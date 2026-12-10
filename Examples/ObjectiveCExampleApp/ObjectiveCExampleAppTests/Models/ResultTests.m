@@ -23,7 +23,7 @@
 //  SOFTWARE.
 
 #import <XCTest/XCTest.h>
-#import <JudoKit_iOS/JudoKit_iOS.h>
+@import JudoKit_iOS;
 #import "Result.h"
 #import "ResultItem.h"
 
@@ -52,7 +52,11 @@
             XCTAssertNotNil(item.subResult);
             
             XCTAssertTrue([item.subResult.title isEqualToString:@"JPConsumer"]);
-            XCTAssertEqual(item.subResult.items.count, 2);
+            XCTAssertEqual(item.subResult.items.count, 1);
+
+            ResultItem *consumerReference = item.subResult.items.firstObject;
+            XCTAssertTrue([consumerReference.title isEqualToString:@"consumerReference"]);
+            XCTAssertTrue([consumerReference.value isEqualToString:@"my-unique-consumer-ref"]);
         }
         [titles addObject:item.title];
     }

@@ -8,7 +8,6 @@
 #import "MainViewController+Additions.h"
 #import "CreatePaymentSessionRequest.h"
 #import "Settings.h"
-#import "JPDsCertificatesCacheStore.h"
 
 @implementation MainViewController (Additions)
 
@@ -21,7 +20,8 @@
     if ([specifier.key isEqualToString:kGeneratePaymentSessionKey]) {
         [self createPaymentSession];
     } else if ([specifier.key isEqualToString:kClearDsCertCacheKey]) {
-        [JPDsCertificatesCacheStore.sharedInstance clear];
+        // Mirrors JPDsCertificatesCacheStore, which is internal to JudoKit_iOS.
+        [[[NSUserDefaults alloc] initWithSuiteName:@"com.judopay.judokit.dscerts"] removeObjectForKey:@"judokit_ds_certs_v1"];
         [self displaySnackBarWith:@"DS certificate cache cleared."];
     }
 }

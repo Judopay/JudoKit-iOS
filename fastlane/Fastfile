@@ -105,11 +105,9 @@ platform :ios do
 
   desc "Publish SDK"
   lane :publish do
-    pod_push(
-      allow_warnings: true,
-      path: "#{@project_root_path}/JudoKit-iOS.podspec",
-      use_bundle_exec: true
-    )
+    # JudoKit-iOS is distributed with Swift Package Manager only: the pushed git tag is the release.
+    # The lane stays because the shared ios-publish workflow still calls it.
+    UI.success("Nothing to publish: SPM resolves releases from git tags.")
   end
 
   desc "Run full PR check pipeline"
@@ -142,12 +140,6 @@ platform :ios do
 
   desc "Build Sample App"
   private_lane :build_sample_app do |options|
-    if !options[:app].podfile.nil? && File.file?(options[:app].podfile)
-      cocoapods(
-        podfile: options[:app].podfile
-      )
-    end
-
     sh("#{@scripts_dir}/#{options[:app].bootstrap_script}") if !options[:app].bootstrap_script.nil?
 
     if options[:environment] == "staging"
@@ -174,9 +166,8 @@ platform :ios do
       derived_data_path: @derived_data_path,
       export_method: "ad-hoc",
       output_name: "#{options[:app].scheme}-#{options[:environment]}.ipa",
-      project: (!options[:app].workspace.nil?) ? nil : options[:app].project,
-      scheme: options[:app].scheme,
-      workspace: options[:app].workspace
+      project: options[:app].project,
+      scheme: options[:app].scheme
     })
 
     if !options[:app].ui_test_scheme.nil?
@@ -199,7 +190,6 @@ platform :ios do
     app = find_app_by_flavor(sample_apps: @sample_apps, flavor: options[:flavor] || @default_sample_app_flavor)
     environment = options[:environment] || "production"
 
-    cocoapods(podfile: app.podfile) if !app.podfile.nil?
     sh("#{@scripts_dir}/#{app.bootstrap_script}") if !app.bootstrap_script.nil?
     inject_staging_environment(app: app, sdk_root_path: @project_root_path) if environment == "staging"
 
@@ -207,12 +197,11 @@ platform :ios do
       configuration: "Release",
       derived_data_path: @derived_data_path,
       destination: "generic/platform=iOS Simulator",
-      project: (!app.workspace.nil?) ? nil : app.project,
+      project: app.project,
       scheme: app.scheme,
       skip_archive: true,
       skip_codesigning: true,
-      skip_package_ipa: true,
-      workspace: app.workspace
+      skip_package_ipa: true
     })
 
     # The product name differs from the scheme, so take the one app the build produced. A UI test
@@ -245,11 +234,10 @@ platform :ios do
         derived_data_path: @derived_data_path,
         destination: "generic/platform=iOS",
         include_simulator_logs: false,
-        project: (!options[:app].workspace.nil?) ? nil : options[:app].project,
+        project: options[:app].project,
         scheme: options[:app].ui_test_scheme,
         sdk: "iphoneos",
         testplan: test_plan,
-        workspace: options[:app].workspace,
         xcargs: @ui_tests_xcargs,
         xcodebuild_command: "env NSUnbufferedIO=YES xcodebuild"
       })
@@ -284,10 +272,9 @@ platform :ios do
   #   run_tests(
   #     derived_data_path: @derived_data_path,
   #     ensure_devices_found: true,
-  #     project: !options[:app].workspace.nil? ? nil : options[:app].project,
+  #     project: options[:app].project,
   #     scheme: options[:app].unit_test_scheme,
   #     skip_build: true,
-  #     workspace: options[:app].workspace,
   #   )
   # end
 
@@ -311,11 +298,10 @@ platform :ios do
   #     derived_data_path: @derived_data_path,
   #     destination: "generic/platform=iOS",
   #     include_simulator_logs: false,
-  #     project: !options[:app].workspace.nil? ? nil : options[:app].project,
+  #     project: options[:app].project,
   #     scheme: options[:app].ui_test_scheme,
   #     sdk: "iphoneos",
   #     testplan: options[:app].ui_test_plan,
-  #     workspace: options[:app].workspace,
   #     xcargs: @ui_tests_xcargs,
   #     xcodebuild_command: "env NSUnbufferedIO=YES xcodebuild",
   #   })

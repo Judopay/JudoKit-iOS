@@ -45,9 +45,6 @@
 #import "JPCountry.h"
 #import "JPDeferredPaymentRequest.h"
 #import "JPDeferredPaymentSummaryItem.h"
-#import "JPDsCertificateEntry.h"
-#import "JPDsCertificatesCacheStore.h"
-#import "JPDsCertificatesResponse.h"
 #import "JPEnhancedPaymentDetail.h"
 #import "JPError+Additions.h"
 #import "JPError.h"
@@ -106,14 +103,12 @@
 #import "JP3DSConfiguration.h"
 #import "JPCardTransactionDetails.h"
 #import "JPCardTransactionService.h"
-#import "JPCardTransactionType.h"
 
 #import "JPRecommendationConfiguration.h"
 
 #import "NSBundle+Additions.h"
 #import "NSNumber+Additions.h"
 #import "NSString+Additions.h"
-#import "UIViewController+Additions.h"
 
 //! Project version number for JudoKit_iOS.
 FOUNDATION_EXPORT double JudoKit_iOSVersionNumber;
