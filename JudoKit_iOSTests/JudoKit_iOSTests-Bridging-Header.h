@@ -55,6 +55,7 @@
 #import "JudoKit.h"
 #import "JP3DSConfiguration.h"
 #import "UIImage+Additions.h"
+#import "UIViewController+Additions.h"
 #import "JPFormatters.h"
 #import "Functions.h"
 #import "JPAuthorization.h"

@@ -54,18 +54,26 @@
     [super viewDidLoad];
     self.title = @"Token payments";
     [self shouldEnableButtons:NO];
-    [self _jp_registerKeyboardObservers];
+    NSNotificationCenter *notificationCenter = NSNotificationCenter.defaultCenter;
+    [notificationCenter addObserver:self
+                           selector:@selector(keyboardWillShow:)
+                               name:UIKeyboardWillShowNotification
+                             object:nil];
+    [notificationCenter addObserver:self
+                           selector:@selector(keyboardWillHide:)
+                               name:UIKeyboardWillHideNotification
+                             object:nil];
     
     [self onDelayStepperValueChanged:self.delayStepper];
 }
 
 - (void)dealloc {
-    [self _jp_removeKeyboardObservers];
+    [NSNotificationCenter.defaultCenter removeObserver:self];
 }
 
 #pragma mark - Keyboard handling logic
 
-- (void)_jp_keyboardWillShow:(NSNotification *)notification {
+- (void)keyboardWillShow:(NSNotification *)notification {
     NSTimeInterval duration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
     UIViewAnimationCurve curve = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue];
 
@@ -83,7 +91,7 @@
                      completion:^(BOOL finished){}];
 }
 
-- (void)_jp_keyboardWillHide:(NSNotification *)notification {
+- (void)keyboardWillHide:(NSNotification *)notification {
     NSTimeInterval duration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
     UIViewAnimationCurve curve = [notification.userInfo[UIKeyboardAnimationCurveUserInfoKey] integerValue];
 

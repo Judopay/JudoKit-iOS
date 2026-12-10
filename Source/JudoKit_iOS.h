@@ -92,6 +92,7 @@
 #import "JPSaveCardRequest.h"
 #import "JPTokenRequest.h"
 
+#import "JPApplePayButton.h"
 #import "JPAuthorization.h"
 #import "JPBasicAuthorization.h"
 #import "JPLoadingButton.h"
