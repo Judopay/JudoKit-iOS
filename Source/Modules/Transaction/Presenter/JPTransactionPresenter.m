@@ -31,7 +31,7 @@
 #import "JPCardTransactionDetails.h"
 #import "JPConstants.h"
 #import "JPCountry.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPInputType.h"
 #import "JPPresentationMode.h"
 #import "JPResponse.h"

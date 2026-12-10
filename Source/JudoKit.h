@@ -29,7 +29,7 @@
 #import <Foundation/Foundation.h>
 #import <PassKit/PassKit.h>
 
-@class JPCardTransactionDetails, JPConfiguration, JPPaymentMethod, JPSession;
+@class JPCardTransactionDetails, JPConfiguration, JPPaymentMethod;
 @protocol JPAuthorization;
 
 @interface JudoKit : NSObject

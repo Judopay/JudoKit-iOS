@@ -27,7 +27,7 @@
 #import "JPCardNetwork.h"
 #import "JPCardTransactionDetails.h"
 #import "JPConfiguration.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPPaymentMethod.h"
 #import "JPPaymentMethodsInteractor.h"
 #import "JPPaymentMethodsRouter.h"

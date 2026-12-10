@@ -26,7 +26,7 @@
 #import "JPAuthorization.h"
 #import "JPCardTransactionDetails.h"
 #import "JPConstants.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPReachability.h"
 #import "JPRecommendationConfiguration.h"
 #import "JPRecommendationRequest.h"

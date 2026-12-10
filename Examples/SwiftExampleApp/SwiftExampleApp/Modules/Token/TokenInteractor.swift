@@ -97,7 +97,7 @@ class TokenInteractor: TokenInteractorInput {
     private var cardTransactionDetails: JPCardTransactionDetails {
         let details = JPCardTransactionDetails(configuration: featureService.configuration)
         details.cardToken = cardToken
-        details.cardType = NSNumber(value: Int(scheme ?? "") ?? 0)._jp_toCardNetworkType()
+        details.cardType = JPCardNetworkType(judoCardType: Int(scheme ?? "") ?? 0)
         details.securityCode = csc?.isEmpty == false ? csc : nil
         details.cardholderName = cardholderName
         return details

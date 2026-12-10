@@ -34,7 +34,7 @@
 #import "JPConfiguration+Additions.h"
 #import "JPConfiguration.h"
 #import "JPCountry.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPPresentationMode.h"
 #import "JPResponse.h"
 #import "JPStoredCardDetails.h"

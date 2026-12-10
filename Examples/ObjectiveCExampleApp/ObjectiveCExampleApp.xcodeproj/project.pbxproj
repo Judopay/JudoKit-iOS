@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4BE1F59CCC64455EDDF03889 /* LoadingButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 0A6CB602C194BDEA8B200B5B /* LoadingButton.m */; };
 		07CD7C582488F67200B253B4 /* ExampleAppStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 07CD7C572488F67200B253B4 /* ExampleAppStorage.m */; };
 		07D84C042497B35E000D7197 /* PayWithCardTokenViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 07D84C022497B35E000D7197 /* PayWithCardTokenViewController.m */; };
 		3047749C250F983E00B13DDF /* ResultTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 3047749B250F983E00B13DDF /* ResultTests.m */; };
@@ -69,6 +70,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		D90D3280F414592325ACFB0C /* LoadingButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LoadingButton.h; sourceTree = "<group>"; };
+		0A6CB602C194BDEA8B200B5B /* LoadingButton.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LoadingButton.m; sourceTree = "<group>"; };
 		07CD7C562488F67200B253B4 /* ExampleAppStorage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ExampleAppStorage.h; sourceTree = "<group>"; };
 		07CD7C572488F67200B253B4 /* ExampleAppStorage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ExampleAppStorage.m; sourceTree = "<group>"; };
 		07D84C022497B35E000D7197 /* PayWithCardTokenViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PayWithCardTokenViewController.m; sourceTree = "<group>"; };
@@ -174,6 +177,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2CDFDB1B9C3F438AC20A7B53 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D90D3280F414592325ACFB0C /* LoadingButton.h */,
+				0A6CB602C194BDEA8B200B5B /* LoadingButton.m */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		07CD7C552488F64900B253B4 /* Service */ = {
 			isa = PBXGroup;
 			children = (
@@ -278,6 +290,7 @@
 				448AB1A12450DE8F004A11CB /* AppDelegate.h */,
 				448AB1A22450DE8F004A11CB /* AppDelegate.m */,
 				A75B33187564297D32751980 /* Extensions */,
+				2CDFDB1B9C3F438AC20A7B53 /* Views */,
 				449495102450ED870050C6A0 /* Models */,
 				449495052450ED870050C6A0 /* Controllers */,
 				449495032450ED870050C6A0 /* ObjectiveCExampleApp.entitlements */,
@@ -591,6 +604,7 @@
 				4490D14E24882CBE004290DD /* ResultItemTableViewCell.m in Sources */,
 				4494951B2450ED870050C6A0 /* DemoFeature.m in Sources */,
 				4436A9F426F2A12E00A6C371 /* NoUICardPayViewController.m in Sources */,
+				4BE1F59CCC64455EDDF03889 /* LoadingButton.m in Sources */,
 				30FF8E98259AC4100077B5C8 /* ApplePayViewController.m in Sources */,
 				44CA55153025FA1D0085A42E /* JPSheetViewController.m in Sources */,
 				449495182450ED870050C6A0 /* MainViewController.m in Sources */,

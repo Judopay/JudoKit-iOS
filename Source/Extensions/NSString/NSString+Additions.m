@@ -24,7 +24,7 @@
 
 #import "JPCardNetwork.h"
 #import "JPConstants.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPTheme.h"
 #import "NSBundle+Additions.h"
 #import "NSString+Additions.h"

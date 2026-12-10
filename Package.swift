@@ -33,5 +33,10 @@ let package = Package(
             path: "Source",
             resources: [
                 .process("Resources")
+            ],
+            cSettings: [
+                // Internal headers live outside the public `include/` folder so clients
+                // don't see them; this search path applies to this target only.
+                .headerSearchPath("PrivateHeaders")
             ])
     ])

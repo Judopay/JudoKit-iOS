@@ -23,11 +23,12 @@
 //  SOFTWARE.
 
 #import "JPCardTransactionService.h"
+#import "JPCardTransactionService+Internal.h"
 
 #import <Judo3DS2_iOS/Judo3DS2_iOS.h>
 
 #import "JP3DSConfiguration.h"
-#import "JPApiService.h"
+#import "JPApiService+Internal.h"
 #import "JPCReqParameters.h"
 #import "JPCardTransactionDetails+Additions.h"
 #import "JPCardTransactionDetails.h"
@@ -41,7 +42,7 @@
 #import "JPDsCertificateProvider.h"
 #import "JPDsCertificateRepository.h"
 #import "JPDsCertificatesCacheStore.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPPaymentRequest.h"
 #import "JPPreAuthRequest.h"
 #import "JPPreAuthTokenRequest.h"

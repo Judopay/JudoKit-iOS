@@ -23,7 +23,7 @@
 //  SOFTWARE.
 
 #import "JPCardExpirationStatus.h"
-#import "JPCardNetwork.h"
+#import "JPCardNetworkType.h"
 #import "JPCardPatternType.h"
 #import <Foundation/Foundation.h>
 

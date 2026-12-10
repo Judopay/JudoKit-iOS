@@ -24,17 +24,26 @@
 
 #import "NoUICardPayViewController.h"
 #import "Settings.h"
+#import "LoadingButton.h"
 #import "UIViewController+Additions.h"
 
 @import JudoKit_iOS;
 
 @interface NoUICardPayViewController ()
-@property (strong, nonatomic) IBOutlet JPLoadingButton *payWithCardButton;
-@property (strong, nonatomic) IBOutlet JPLoadingButton *preAuthWithCardButton;
-@property (strong, nonatomic) IBOutlet JPLoadingButton *checkCardButton;
+@property (strong, nonatomic) IBOutlet LoadingButton *payWithCardButton;
+@property (strong, nonatomic) IBOutlet LoadingButton *preAuthWithCardButton;
+@property (strong, nonatomic) IBOutlet LoadingButton *checkCardButton;
 
 @property (strong, nonatomic) JPCardTransactionService *transactionService;
 @end
+
+static UIImage *ImageWithColor(UIColor *color) {
+    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(1, 1)];
+    return [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+        [color setFill];
+        [context fillRect:CGRectMake(0, 0, 1, 1)];
+    }];
+}
 
 @implementation NoUICardPayViewController
 
@@ -42,9 +51,9 @@
     [super viewDidLoad];
     self.title = @"No-UI transactions";
 
-    [self.preAuthWithCardButton setBackgroundImage:UIColor.blackColor._jp_asImage forState:UIControlStateNormal];
-    [self.payWithCardButton setBackgroundImage:UIColor.blackColor._jp_asImage forState:UIControlStateNormal];
-    [self.checkCardButton setBackgroundImage:UIColor.blackColor._jp_asImage forState:UIControlStateNormal];
+    [self.preAuthWithCardButton setBackgroundImage:ImageWithColor(UIColor.blackColor) forState:UIControlStateNormal];
+    [self.payWithCardButton setBackgroundImage:ImageWithColor(UIColor.blackColor) forState:UIControlStateNormal];
+    [self.checkCardButton setBackgroundImage:ImageWithColor(UIColor.blackColor) forState:UIControlStateNormal];
 }
 
 - (IBAction)payWithCard:(UIButton *)sender {
