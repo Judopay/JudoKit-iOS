@@ -65,6 +65,10 @@ static NSString *const kThreeDSSDKChallengeStatusCompleted = @"Completed";
 static NSString *const kThreeDSSDKChallengeStatusProtocolError = @"ProtocolError";
 static NSString *const kThreeDSSDKChallengeStatusRuntimeError = @"RuntimeError";
 
+// Keep them in sync with JudoKit-Android.
+static NSString *const kInvalidCReqErrorCode = @"INVALID_CREQ";
+static NSString *const kInvalidCReqErrorMessage = @"The cReq is missing or malformed.";
+
 NSString *buildEventString(NSString *eventType, NSDictionary<NSString *, id> *pairs) {
     NSMutableString *result = [NSMutableString stringWithString:eventType];
     for (NSString *key in pairs) {
@@ -172,7 +176,8 @@ NSString *buildEventString(NSString *eventType, NSDictionary<NSString *, id> *pa
         return;
     }
 
-    JPComplete3DS2Request *request = [[JPComplete3DS2Request alloc] initWithVersion:self.response.cReqParameters.messageVersion
+    NSString *version = self.response.cReqParameters.messageVersion ?: self.fallbackMessageVersion;
+    JPComplete3DS2Request *request = [[JPComplete3DS2Request alloc] initWithVersion:version
                                                                          secureCode:self.details.securityCode
                                                        andThreeDSSDKChallengeStatus:status];
 
@@ -362,8 +367,17 @@ BOOL isRecommendationFeatureAvailable(JPCardTransactionType type) {
                                                                                                                           details:details
                                                                                                                          response:response
                                                                                                                     andCompletion:completion];
+                    receiverImpl.fallbackMessageVersion = messageVersion;
 
                     JPCReqParameters *cReqParameters = [response cReqParameters];
+                    if (!cReqParameters) {
+                        // The challenge cannot be started, let the backend know how it ended.
+                        JP3DSRuntimeErrorEvent *event = [[JP3DSRuntimeErrorEvent alloc] initWithErrorCode:kInvalidCReqErrorCode
+                                                                                             errorMessage:kInvalidCReqErrorMessage];
+                        [receiverImpl transactionFailedWithRuntimeErrorEvent:event];
+                        return;
+                    }
+
                     NSString *version = cReqParameters.messageVersion ? cReqParameters.messageVersion : messageVersion;
                     JP3DSChallengeParameters *params = [[JP3DSChallengeParameters alloc] initWithThreeDSServerTransactionID:cReqParameters.threeDSServerTransID
                                                                                                            acsTransactionID:cReqParameters.acsTransID

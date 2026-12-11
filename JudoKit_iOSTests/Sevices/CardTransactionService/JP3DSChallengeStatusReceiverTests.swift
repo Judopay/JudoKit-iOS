@@ -227,6 +227,29 @@ class JP3DSChallengeStatusReceiverTests: XCTestCase {
     }
     
     
+    /*
+     * GIVEN: a fallback message version is set
+     *
+     * WHEN: the cReq has no message version, or provides its own
+     *
+     * THEN: the fallback is only used if the cReq has none
+     */
+    func test_FallbackMessageVersion_ShouldOnlyBeUsedWhenCReqHasNone() {
+        sut.fallbackMessageVersion = "2.1.0"
+        sut.performComplete3DS2(withChallengeStatus: "TestStatus")
+        XCTAssertEqual(mockApiService.lastComplete3DS2Request?.version, "2.2.0")
+        
+        let json = #"{"threeDSServerTransID":"server-id","acsTransID":"acs-id"}"#
+        let response = JPResponse(dictionary: ["receiptId": "test_receipt_id", "cReq": Data(json.utf8).base64EncodedString()])
+        sut = JP3DSChallengeStatusReceiverImpl(apiService: mockApiService,
+                                               details: mockCardDetails,
+                                               response: response,
+                                               andCompletion: mockCompletion)
+        sut.fallbackMessageVersion = "2.1.0"
+        sut.performComplete3DS2(withChallengeStatus: "TestStatus")
+        XCTAssertEqual(mockApiService.lastComplete3DS2Request?.version, "2.1.0")
+    }
+    
     // MARK: - Helper Methods
     
     private func createMockCardDetails() -> JPCardTransactionDetails {

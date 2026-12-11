@@ -34,7 +34,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)isThreeDSecureTwoRequired;
 - (BOOL)isSoftDeclined;
 
-- (JPCReqParameters *)cReqParameters;
+- (nullable JPCReqParameters *)cReqParameters;
 
 - (void)enrichWith:(JPReturnedInfo)info from:(PKPayment *)payment;
 

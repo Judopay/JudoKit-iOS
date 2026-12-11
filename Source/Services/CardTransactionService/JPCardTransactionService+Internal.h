@@ -38,6 +38,11 @@
 @property (strong, nonatomic, nonnull) JPCardTransactionDetails *details;
 @property (strong, nonatomic, nonnull) JPResponse *response;
 
+/**
+ * The 3DS2 message version sent if the response's cReq doesn't provide one.
+ */
+@property (strong, nonatomic, nullable) NSString *fallbackMessageVersion;
+
 - (nonnull instancetype)initWithApiService:(nonnull JPApiService *)apiService
                                    details:(nonnull JPCardTransactionDetails *)details
                                   response:(nonnull JPResponse *)response
