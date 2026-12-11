@@ -69,3 +69,14 @@ typedef NS_OPTIONS(NSUInteger, JPCardNetworkType) {
      */
     JPCardNetworkTypeAll = (JPCardNetworkTypeVisa | JPCardNetworkTypeMasterCard | JPCardNetworkTypeMaestro | JPCardNetworkTypeAMEX | JPCardNetworkTypeChinaUnionPay | JPCardNetworkTypeJCB | JPCardNetworkTypeDiscover | JPCardNetworkTypeDinersClub)
 };
+
+/**
+ * Maps a card type number from the Judopay API, such as the card type returned with a card token,
+ * to the card network it belongs to.
+ *
+ * @param judoCardType - the card type number returned by the Judopay API
+ *
+ * @returns the matching card network, or JPCardNetworkTypeUnknown if the number is not recognised
+ */
+FOUNDATION_EXPORT JPCardNetworkType JPCardNetworkTypeFromJudoCardType(NSInteger judoCardType)
+    NS_SWIFT_NAME(JPCardNetworkType.init(judoCardType:));

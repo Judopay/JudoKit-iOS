@@ -23,12 +23,12 @@
 //  SOFTWARE.
 
 #import "JPApplePayService.h"
-#import "JPApiService.h"
+#import "JPApiService+Internal.h"
 #import "JPApplePayConfiguration.h"
 #import "JPApplePayRequest.h"
 #import "JPApplePayWrappers.h"
 #import "JPConfiguration.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPPreAuthApplePayRequest.h"
 #import "JPResponse+Additions.h"
 #import "JPResponse.h"

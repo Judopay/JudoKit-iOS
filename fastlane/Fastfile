@@ -64,8 +64,8 @@ platform :ios do
     Dir.chdir("..") do
       sh("./scripts/judo_kit_lint.sh")
       # Ensure Ruby code is linted using StandardRB
-      # if it fails, run "bundle exec standardrb --fix fastlane"
-      sh("bundle exec standardrb fastlane")
+      # if it fails, run "bundle exec standardrb --fix fastlane scripts"
+      sh("bundle exec standardrb fastlane scripts")
     end
   end
 

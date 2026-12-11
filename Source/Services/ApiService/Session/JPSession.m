@@ -26,7 +26,7 @@
 #import "Functions.h"
 #import "JPAuthorization.h"
 #import "JPConstants.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPReachability.h"
 #import "JPResponse.h"
 #import "JPSessionConfiguration.h"

@@ -28,7 +28,7 @@
 #import "JPCardCustomizationViewController.h"
 #import "JPConfiguration+Additions.h"
 #import "JPConfiguration.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPPaymentMethodsPresenter.h"
 #import "JPPaymentMethodsViewController.h"
 #import "JPSliderTransitioningDelegate.h"

@@ -25,6 +25,7 @@
 #import "JPCardTransactionDetails.h"
 #import "JPCard.h"
 #import "JPCardDetails.h"
+#import "JPCardNetwork.h"
 #import "JPConfiguration.h"
 #import "JPStoredCardDetails.h"
 

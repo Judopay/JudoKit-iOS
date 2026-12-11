@@ -22,10 +22,12 @@
 		0777B9F3247BC9BB00867B9F /* JPCardTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B99E247BC9BB00867B9F /* JPCardTest.swift */; };
 		0777B9F4247BC9BB00867B9F /* JPAmountTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9A0247BC9BB00867B9F /* JPAmountTests.swift */; };
 		0777B9F5247BC9BB00867B9F /* JPCardDetailsTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9A2247BC9BB00867B9F /* JPCardDetailsTest.swift */; };
+		7232B222091054BDDE56E37B /* JPCardNetworkTypeTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C738AB2704326F3C8F3D6766 /* JPCardNetworkTypeTest.swift */; };
 		0777B9F7247BC9BB00867B9F /* JP3DSConfigurationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9A6247BC9BB00867B9F /* JP3DSConfigurationTest.swift */; };
 		0777B9F9247BC9BB00867B9F /* SDKInfoTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9AA247BC9BB00867B9F /* SDKInfoTest.swift */; };
 		0777B9FA247BC9BB00867B9F /* JPContactInformationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9AC247BC9BB00867B9F /* JPContactInformationTest.swift */; };
 		0777B9FB247BC9BB00867B9F /* JPCardStorageTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9AE247BC9BB00867B9F /* JPCardStorageTest.swift */; };
+		7A7A6527785582B209D435E3 /* JPKeychainServiceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2C587857D7BED936E287B4 /* JPKeychainServiceTest.swift */; };
 		0777B9FC247BC9BB00867B9F /* UIImageAdditionsTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9B1247BC9BB00867B9F /* UIImageAdditionsTest.swift */; };
 		0777B9FD247BC9BB00867B9F /* UIApplicationAdditionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9B3247BC9BB00867B9F /* UIApplicationAdditionsTests.swift */; };
 		0777B9FE247BC9BB00867B9F /* NSBundleAdditionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0777B9B5247BC9BB00867B9F /* NSBundleAdditionsTests.swift */; };
@@ -72,7 +74,7 @@
 		30006F3623F697B60099F3C5 /* JPCardValidationService.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F2A23F697B60099F3C5 /* JPCardValidationService.h */; };
 		30006F3723F697B60099F3C5 /* JPCardValidationService.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F2B23F697B60099F3C5 /* JPCardValidationService.m */; };
 		30006F5723F698A20099F3C5 /* JPLoadingButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F4623F698A20099F3C5 /* JPLoadingButton.m */; };
-		30006F5823F698A20099F3C5 /* JPLoadingButton.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F4723F698A20099F3C5 /* JPLoadingButton.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		30006F5823F698A20099F3C5 /* JPLoadingButton.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F4723F698A20099F3C5 /* JPLoadingButton.h */; };
 		30006F5B23F698A20099F3C5 /* JPRoundedCornerView.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F4C23F698A20099F3C5 /* JPRoundedCornerView.h */; };
 		30006F5C23F698A20099F3C5 /* JPRoundedCornerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F4D23F698A20099F3C5 /* JPRoundedCornerView.m */; };
 		30006F5D23F698A20099F3C5 /* JPSectionView.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F4F23F698A20099F3C5 /* JPSectionView.h */; };
@@ -83,13 +85,14 @@
 		30006F8B23F6993A0099F3C5 /* UIView+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F6523F699390099F3C5 /* UIView+Additions.h */; };
 		30006F8C23F6993A0099F3C5 /* UITextField+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F6723F699390099F3C5 /* UITextField+Additions.h */; };
 		30006F8E23F6993A0099F3C5 /* UIColor+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F6A23F6993A0099F3C5 /* UIColor+Additions.m */; };
-		30006F8F23F6993A0099F3C5 /* UIColor+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F6B23F6993A0099F3C5 /* UIColor+Additions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		30006F8F23F6993A0099F3C5 /* UIColor+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F6B23F6993A0099F3C5 /* UIColor+Additions.h */; };
 		30006F9023F6993A0099F3C5 /* NSString+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F6D23F6993A0099F3C5 /* NSString+Additions.m */; };
-		30006F9123F6993A0099F3C5 /* NSString+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F6E23F6993A0099F3C5 /* NSString+Additions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		30006F9123F6993A0099F3C5 /* NSString+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F6E23F6993A0099F3C5 /* NSString+Additions.h */; };
 		30006F9223F6993A0099F3C5 /* UIViewController+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F7023F6993A0099F3C5 /* UIViewController+Additions.h */; };
 		30006F9323F6993A0099F3C5 /* UIViewController+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F7123F6993A0099F3C5 /* UIViewController+Additions.m */; };
 		30006F9423F6993A0099F3C5 /* JPError+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F7323F6993A0099F3C5 /* JPError+Additions.m */; };
 		30006F9523F6993A0099F3C5 /* JPError+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F7423F6993A0099F3C5 /* JPError+Additions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		EB7FA02D46FBB97EEC0C3A30 /* JPError+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = C95E2EF8B234EEAE2A714C09 /* JPError+Internal.h */; };
 		30006F9623F6993A0099F3C5 /* NSArray+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F7623F6993A0099F3C5 /* NSArray+Additions.h */; };
 		30006F9723F6993A0099F3C5 /* NSArray+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F7723F6993A0099F3C5 /* NSArray+Additions.m */; };
 		30006F9823F6993A0099F3C5 /* UIImage+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F7923F6993A0099F3C5 /* UIImage+Additions.h */; };
@@ -98,24 +101,23 @@
 		30006F9B23F6993A0099F3C5 /* UIApplication+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F7D23F6993A0099F3C5 /* UIApplication+Additions.m */; };
 		30006F9C23F6993A0099F3C5 /* UIStackView+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F7F23F6993A0099F3C5 /* UIStackView+Additions.m */; };
 		30006F9D23F6993A0099F3C5 /* UIStackView+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F8023F6993A0099F3C5 /* UIStackView+Additions.h */; };
-		30006F9E23F6993A0099F3C5 /* NSBundle+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F8223F6993A0099F3C5 /* NSBundle+Additions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		30006F9E23F6993A0099F3C5 /* NSBundle+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F8223F6993A0099F3C5 /* NSBundle+Additions.h */; };
 		30006F9F23F6993A0099F3C5 /* NSBundle+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F8323F6993A0099F3C5 /* NSBundle+Additions.m */; };
 		30006FA023F6993A0099F3C5 /* UIFont+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F8523F6993A0099F3C5 /* UIFont+Additions.m */; };
-		30006FA123F6993A0099F3C5 /* UIFont+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F8623F6993A0099F3C5 /* UIFont+Additions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		30006FA123F6993A0099F3C5 /* UIFont+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F8623F6993A0099F3C5 /* UIFont+Additions.h */; };
 		30006FA223F6993A0099F3C5 /* CLLocation+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 30006F8823F6993A0099F3C5 /* CLLocation+Additions.h */; };
 		30006FA323F6993A0099F3C5 /* CLLocation+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 30006F8923F6993A0099F3C5 /* CLLocation+Additions.m */; };
-		300072BA23F6AB560099F3C5 /* JPPaymentMethods.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000725523F6AB540099F3C5 /* JPPaymentMethods.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		300072BB23F6AB560099F3C5 /* JPSDKInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000725723F6AB540099F3C5 /* JPSDKInfo.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072BB23F6AB560099F3C5 /* JPSDKInfo.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000725723F6AB540099F3C5 /* JPSDKInfo.h */; };
 		300072BC23F6AB560099F3C5 /* JPSDKInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000725823F6AB540099F3C5 /* JPSDKInfo.m */; };
-		300072BF23F6AB560099F3C5 /* JPCardStorage.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000725D23F6AB540099F3C5 /* JPCardStorage.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072BF23F6AB560099F3C5 /* JPCardStorage.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000725D23F6AB540099F3C5 /* JPCardStorage.h */; };
 		300072C023F6AB560099F3C5 /* JPCardStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000725E23F6AB540099F3C5 /* JPCardStorage.m */; };
-		300072C123F6AB560099F3C5 /* JPThreeDSecure.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000726023F6AB540099F3C5 /* JPThreeDSecure.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072C123F6AB560099F3C5 /* JPThreeDSecure.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000726023F6AB540099F3C5 /* JPThreeDSecure.h */; };
 		300072C223F6AB560099F3C5 /* JPThreeDSecure.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000726123F6AB540099F3C5 /* JPThreeDSecure.m */; };
 		300072C323F6AB560099F3C5 /* JPAmount.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000726323F6AB540099F3C5 /* JPAmount.m */; };
 		300072C423F6AB560099F3C5 /* JPAmount.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000726423F6AB540099F3C5 /* JPAmount.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		300072C523F6AB560099F3C5 /* JPValidationResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000726623F6AB540099F3C5 /* JPValidationResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072C523F6AB560099F3C5 /* JPValidationResult.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000726623F6AB540099F3C5 /* JPValidationResult.h */; };
 		300072C623F6AB560099F3C5 /* JPValidationResult.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000726723F6AB540099F3C5 /* JPValidationResult.m */; };
-		300072C723F6AB560099F3C5 /* JPBrowser.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000726923F6AB540099F3C5 /* JPBrowser.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072C723F6AB560099F3C5 /* JPBrowser.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000726923F6AB540099F3C5 /* JPBrowser.h */; };
 		300072C823F6AB560099F3C5 /* JPBrowser.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000726A23F6AB540099F3C5 /* JPBrowser.m */; };
 		300072C923F6AB560099F3C5 /* JPConfiguration.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000726C23F6AB540099F3C5 /* JPConfiguration.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		300072CA23F6AB560099F3C5 /* JPConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000726D23F6AB540099F3C5 /* JPConfiguration.m */; };
@@ -123,34 +125,35 @@
 		300072CC23F6AB560099F3C5 /* JPCard.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000727123F6AB540099F3C5 /* JPCard.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		300072CD23F6AB560099F3C5 /* JPCard.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000727223F6AB540099F3C5 /* JPCard.m */; };
 		300072CE23F6AB560099F3C5 /* JPTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000727423F6AB540099F3C5 /* JPTheme.m */; };
-		300072D023F6AB560099F3C5 /* JPConsumerDevice.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000727723F6AB540099F3C5 /* JPConsumerDevice.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072D023F6AB560099F3C5 /* JPConsumerDevice.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000727723F6AB540099F3C5 /* JPConsumerDevice.h */; };
 		300072D123F6AB560099F3C5 /* JPConsumerDevice.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000727823F6AB540099F3C5 /* JPConsumerDevice.m */; };
 		300072D223F6AB560099F3C5 /* JPPaymentMethod.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000727A23F6AB550099F3C5 /* JPPaymentMethod.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		300072D323F6AB560099F3C5 /* JPPaymentMethod.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000727B23F6AB550099F3C5 /* JPPaymentMethod.m */; };
-		300072D423F6AB560099F3C5 /* JPBillingCountry.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000727D23F6AB550099F3C5 /* JPBillingCountry.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072D423F6AB560099F3C5 /* JPBillingCountry.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000727D23F6AB550099F3C5 /* JPBillingCountry.h */; };
 		300072D523F6AB560099F3C5 /* JPPrimaryAccountDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000727F23F6AB550099F3C5 /* JPPrimaryAccountDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		300072D623F6AB560099F3C5 /* JPPrimaryAccountDetails.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000728023F6AB550099F3C5 /* JPPrimaryAccountDetails.m */; };
 		300072DD23F6AB560099F3C5 /* JPConstants.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000728B23F6AB550099F3C5 /* JPConstants.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		300072DE23F6AB560099F3C5 /* JPCountry.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000728D23F6AB550099F3C5 /* JPCountry.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072DE23F6AB560099F3C5 /* JPCountry.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000728D23F6AB550099F3C5 /* JPCountry.h */; };
 		300072DF23F6AB560099F3C5 /* JPCountry.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000728E23F6AB550099F3C5 /* JPCountry.m */; };
 		300072E023F6AB560099F3C5 /* JPAddress.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000729023F6AB550099F3C5 /* JPAddress.m */; };
 		300072E123F6AB560099F3C5 /* JPAddress.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000729123F6AB550099F3C5 /* JPAddress.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		300072E223F6AB560099F3C5 /* JPResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000729323F6AB550099F3C5 /* JPResponse.m */; };
 		300072E323F6AB560099F3C5 /* JPResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000729423F6AB550099F3C5 /* JPResponse.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		300072EE23F6AB560099F3C5 /* JPCardNetwork.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072A223F6AB550099F3C5 /* JPCardNetwork.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072EE23F6AB560099F3C5 /* JPCardNetwork.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072A223F6AB550099F3C5 /* JPCardNetwork.h */; };
 		300072EF23F6AB560099F3C5 /* JPCardNetwork.m in Sources */ = {isa = PBXBuildFile; fileRef = 300072A323F6AB550099F3C5 /* JPCardNetwork.m */; };
 		300072F023F6AB560099F3C5 /* JPConsumer.m in Sources */ = {isa = PBXBuildFile; fileRef = 300072A523F6AB550099F3C5 /* JPConsumer.m */; };
 		300072F123F6AB560099F3C5 /* JPConsumer.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072A623F6AB550099F3C5 /* JPConsumer.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		300072F223F6AB560099F3C5 /* JPClientDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072A823F6AB550099F3C5 /* JPClientDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072F223F6AB560099F3C5 /* JPClientDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072A823F6AB550099F3C5 /* JPClientDetails.h */; };
 		300072F323F6AB560099F3C5 /* JPClientDetails.m in Sources */ = {isa = PBXBuildFile; fileRef = 300072A923F6AB550099F3C5 /* JPClientDetails.m */; };
 		300072F523F6AB560099F3C5 /* JPCardDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072AC23F6AB560099F3C5 /* JPCardDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		300072F623F6AB560099F3C5 /* JPCardDetails.m in Sources */ = {isa = PBXBuildFile; fileRef = 300072AD23F6AB560099F3C5 /* JPCardDetails.m */; };
+		0D21D1E5D42C68266A944B20 /* JPCardNetworkType.m in Sources */ = {isa = PBXBuildFile; fileRef = B05C873849204122A62477B5 /* JPCardNetworkType.m */; };
 		300072F723F6AB560099F3C5 /* JPReference.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072AF23F6AB560099F3C5 /* JPReference.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		300072F823F6AB560099F3C5 /* JPReference.m in Sources */ = {isa = PBXBuildFile; fileRef = 300072B023F6AB560099F3C5 /* JPReference.m */; };
 		300072F923F6AB560099F3C5 /* JPStoredCardDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072B223F6AB560099F3C5 /* JPStoredCardDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		300072FA23F6AB560099F3C5 /* JPStoredCardDetails.m in Sources */ = {isa = PBXBuildFile; fileRef = 300072B323F6AB560099F3C5 /* JPStoredCardDetails.m */; };
 		300072FB23F6AB560099F3C5 /* JPEnhancedPaymentDetail.m in Sources */ = {isa = PBXBuildFile; fileRef = 300072B523F6AB560099F3C5 /* JPEnhancedPaymentDetail.m */; };
-		300072FC23F6AB560099F3C5 /* JPEnhancedPaymentDetail.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072B623F6AB560099F3C5 /* JPEnhancedPaymentDetail.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		300072FC23F6AB560099F3C5 /* JPEnhancedPaymentDetail.h in Headers */ = {isa = PBXBuildFile; fileRef = 300072B623F6AB560099F3C5 /* JPEnhancedPaymentDetail.h */; };
 		3000731D23FA9BBD0099F3C5 /* JPContactInformation.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000731223FA9BBC0099F3C5 /* JPContactInformation.m */; };
 		3000731E23FA9BBD0099F3C5 /* JPContactInformation.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000731323FA9BBC0099F3C5 /* JPContactInformation.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3000731F23FA9BBD0099F3C5 /* JPPostalAddress.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000731523FA9BBC0099F3C5 /* JPPostalAddress.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -158,16 +161,17 @@
 		3000732123FA9BBD0099F3C5 /* JPApplePayConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000731823FA9BBC0099F3C5 /* JPApplePayConfiguration.m */; };
 		3000732223FA9BBD0099F3C5 /* JPApplePayConfiguration.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000731923FA9BBC0099F3C5 /* JPApplePayConfiguration.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3000732323FA9BBD0099F3C5 /* JPApplePayWrappers.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000731B23FA9BBD0099F3C5 /* JPApplePayWrappers.m */; };
-		3000732423FA9BBD0099F3C5 /* JPApplePayWrappers.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000731C23FA9BBD0099F3C5 /* JPApplePayWrappers.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3000732423FA9BBD0099F3C5 /* JPApplePayWrappers.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000731C23FA9BBD0099F3C5 /* JPApplePayWrappers.h */; };
 		3000733523FA9C1C0099F3C5 /* JPRequestEnricher.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000732C23FA9C1C0099F3C5 /* JPRequestEnricher.m */; };
-		3000733623FA9C1C0099F3C5 /* JPRequestEnricher.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000732D23FA9C1C0099F3C5 /* JPRequestEnricher.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3000733623FA9C1C0099F3C5 /* JPRequestEnricher.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000732D23FA9C1C0099F3C5 /* JPRequestEnricher.h */; };
 		3000734623FA9C6D0099F3C5 /* JPReachability.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000734423FA9C6D0099F3C5 /* JPReachability.m */; };
-		3000734723FA9C6D0099F3C5 /* JPReachability.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000734523FA9C6D0099F3C5 /* JPReachability.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3000734723FA9C6D0099F3C5 /* JPReachability.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000734523FA9C6D0099F3C5 /* JPReachability.h */; };
 		3000735123FACF540099F3C5 /* JPUIConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000734F23FACF540099F3C5 /* JPUIConfiguration.m */; };
 		3000735223FACF540099F3C5 /* JPUIConfiguration.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000735023FACF540099F3C5 /* JPUIConfiguration.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		3000737C23FBECCE0099F3C5 /* JP3DSConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000737A23FBECCE0099F3C5 /* JP3DSConfiguration.m */; };
-		3000737D23FBECCE0099F3C5 /* JP3DSConfiguration.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000737B23FBECCE0099F3C5 /* JP3DSConfiguration.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3000737D23FBECCE0099F3C5 /* JP3DSConfiguration.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000737B23FBECCE0099F3C5 /* JP3DSConfiguration.h */; };
 		3000738B23FBEDC80099F3C5 /* JPCardTransactionService.h in Headers */ = {isa = PBXBuildFile; fileRef = 3000738923FBEDC80099F3C5 /* JPCardTransactionService.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		DC51F72078BCD24ABCBB8837 /* JPCardTransactionService+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = E396FEA1AA327BC8C4A9A711 /* JPCardTransactionService+Internal.h */; };
 		3000738C23FBEDC80099F3C5 /* JPCardTransactionService.m in Sources */ = {isa = PBXBuildFile; fileRef = 3000738A23FBEDC80099F3C5 /* JPCardTransactionService.m */; };
 		300F938424C9B4A4003DECA5 /* JPPaymentRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F938324C9B4A4003DECA5 /* JPPaymentRequestTests.swift */; };
 		300F938624C9B9A0003DECA5 /* JPSaveCardRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300F938524C9B9A0003DECA5 /* JPSaveCardRequestTests.swift */; };
@@ -199,7 +203,7 @@
 		30221C8023FECD9200BF2823 /* JPCardCustomizationPatternPickerCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 30221C7E23FECD9200BF2823 /* JPCardCustomizationPatternPickerCell.m */; };
 		30221C8523FFBFAD00BF2823 /* JPCardCustomizationPatternCell.h in Headers */ = {isa = PBXBuildFile; fileRef = 30221C8323FFBFAD00BF2823 /* JPCardCustomizationPatternCell.h */; };
 		30221C8623FFBFAD00BF2823 /* JPCardCustomizationPatternCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 30221C8423FFBFAD00BF2823 /* JPCardCustomizationPatternCell.m */; };
-		30221C9023FFC53600BF2823 /* JPCardPattern.h in Headers */ = {isa = PBXBuildFile; fileRef = 30221C8E23FFC53600BF2823 /* JPCardPattern.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		30221C9023FFC53600BF2823 /* JPCardPattern.h in Headers */ = {isa = PBXBuildFile; fileRef = 30221C8E23FFC53600BF2823 /* JPCardPattern.h */; };
 		30221C9123FFC53600BF2823 /* JPCardPattern.m in Sources */ = {isa = PBXBuildFile; fileRef = 30221C8F23FFC53600BF2823 /* JPCardPattern.m */; };
 		30221CBE24040F4D00BF2823 /* JPCardCustomizationTextInputCell.h in Headers */ = {isa = PBXBuildFile; fileRef = 30221CBC24040F4D00BF2823 /* JPCardCustomizationTextInputCell.h */; };
 		30221CBF24040F4D00BF2823 /* JPCardCustomizationTextInputCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 30221CBD24040F4D00BF2823 /* JPCardCustomizationTextInputCell.m */; };
@@ -300,13 +304,13 @@
 		4439AE3E300826EB00DA049D /* JPDeviceDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = 4439AE37300826EB00DA049D /* JPDeviceDetails.h */; };
 		4439AE3F300826EB00DA049D /* JPDeviceDetailsProvider.h in Headers */ = {isa = PBXBuildFile; fileRef = 4439AE39300826EB00DA049D /* JPDeviceDetailsProvider.h */; };
 		4439AE4230082B2C00DA049D /* JPDeviceDetailsProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4439AE4030082B2C00DA049D /* JPDeviceDetailsProviderTests.swift */; };
-		4440CF682B0AB4C0008221D7 /* JPCardTransactionType.h in Headers */ = {isa = PBXBuildFile; fileRef = 99829B942A9F753B00D3499B /* JPCardTransactionType.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		4440CF682B0AB4C0008221D7 /* JPCardTransactionType.h in Headers */ = {isa = PBXBuildFile; fileRef = 99829B942A9F753B00D3499B /* JPCardTransactionType.h */; };
 		4440CF6C2B0BBF6B008221D7 /* JPCardTransactionDetailsOverrides.h in Headers */ = {isa = PBXBuildFile; fileRef = 4440CF6A2B0BBF6B008221D7 /* JPCardTransactionDetailsOverrides.h */; };
 		4440CF6D2B0BBF6B008221D7 /* JPCardTransactionDetailsOverrides.m in Sources */ = {isa = PBXBuildFile; fileRef = 4440CF6B2B0BBF6B008221D7 /* JPCardTransactionDetailsOverrides.m */; };
 		4457AF512A0B8F4A00270C92 /* JPPresentationMode.h in Headers */ = {isa = PBXBuildFile; fileRef = 4457AF502A0B8F4A00270C92 /* JPPresentationMode.h */; };
-		446002C3293036D7005FBCBD /* JPPreAuthTokenRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 446002BD293036D7005FBCBD /* JPPreAuthTokenRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		446002C4293036D7005FBCBD /* JPPreAuthRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 446002BE293036D7005FBCBD /* JPPreAuthRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		446002C5293036D7005FBCBD /* JPPreAuthApplePayRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 446002BF293036D7005FBCBD /* JPPreAuthApplePayRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		446002C3293036D7005FBCBD /* JPPreAuthTokenRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 446002BD293036D7005FBCBD /* JPPreAuthTokenRequest.h */; };
+		446002C4293036D7005FBCBD /* JPPreAuthRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 446002BE293036D7005FBCBD /* JPPreAuthRequest.h */; };
+		446002C5293036D7005FBCBD /* JPPreAuthApplePayRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 446002BF293036D7005FBCBD /* JPPreAuthApplePayRequest.h */; };
 		446002C6293036D7005FBCBD /* JPPreAuthRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 446002C0293036D7005FBCBD /* JPPreAuthRequest.m */; };
 		446002C7293036D7005FBCBD /* JPPreAuthTokenRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 446002C1293036D7005FBCBD /* JPPreAuthTokenRequest.m */; };
 		446002C8293036D7005FBCBD /* JPPreAuthApplePayRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 446002C2293036D7005FBCBD /* JPPreAuthApplePayRequest.m */; };
@@ -317,7 +321,7 @@
 		446A946A2E3169F400BAC4F8 /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446A94692E3169F400BAC4F8 /* Helpers.swift */; };
 		446CD9E5264157D5004908DC /* JPFormatters.h in Headers */ = {isa = PBXBuildFile; fileRef = 446CD9E3264157D5004908DC /* JPFormatters.h */; };
 		446CD9E6264157D5004908DC /* JPFormatters.m in Sources */ = {isa = PBXBuildFile; fileRef = 446CD9E4264157D5004908DC /* JPFormatters.m */; };
-		447E0A7328DCA0120092BA28 /* NSNumber+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 447E0A7128DCA0120092BA28 /* NSNumber+Additions.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		447E0A7328DCA0120092BA28 /* NSNumber+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 447E0A7128DCA0120092BA28 /* NSNumber+Additions.h */; };
 		447E0A7428DCA0120092BA28 /* NSNumber+Additions.m in Sources */ = {isa = PBXBuildFile; fileRef = 447E0A7228DCA0120092BA28 /* NSNumber+Additions.m */; };
 		4480E1D329F95740000712E4 /* JPActionBarDelegate.h in Headers */ = {isa = PBXBuildFile; fileRef = 4480E1D229F95740000712E4 /* JPActionBarDelegate.h */; };
 		4480E1F829FB1402000712E4 /* JPConfiguration+Additions.h in Headers */ = {isa = PBXBuildFile; fileRef = 4480E1F629FB1402000712E4 /* JPConfiguration+Additions.h */; };
@@ -395,7 +399,7 @@
 		44CD3A7A2B1F454300002FBB /* JPRecurringPaymentRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 44CD3A752B1F454300002FBB /* JPRecurringPaymentRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		44CD3A7B2B1F454300002FBB /* JPRecurringPaymentSummaryItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 44CD3A772B1F454300002FBB /* JPRecurringPaymentSummaryItem.m */; };
 		44CD3A7C2B1F454300002FBB /* JPRecurringPaymentSummaryItem.h in Headers */ = {isa = PBXBuildFile; fileRef = 44CD3A782B1F454300002FBB /* JPRecurringPaymentSummaryItem.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		44E770EB2EC26AFE00286F3F /* JPNavigationController.h in Headers */ = {isa = PBXBuildFile; fileRef = 44E770E92EC26AFE00286F3F /* JPNavigationController.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		44E770EB2EC26AFE00286F3F /* JPNavigationController.h in Headers */ = {isa = PBXBuildFile; fileRef = 44E770E92EC26AFE00286F3F /* JPNavigationController.h */; };
 		44E770EC2EC26AFE00286F3F /* JPNavigationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 44E770EA2EC26AFE00286F3F /* JPNavigationController.m */; };
 		44F8C717304ED1B600100B15 /* JPDsCertificatesCacheStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 44F8C70D304ED1B600100B15 /* JPDsCertificatesCacheStore.m */; };
 		44F8C718304ED1B600100B15 /* JPDsCertificateRepository.m in Sources */ = {isa = PBXBuildFile; fileRef = 44F8C70A304ED1B600100B15 /* JPDsCertificateRepository.m */; };
@@ -431,9 +435,9 @@
 		529CCB9223BE910500A8DBDD /* JPPaymentMethodsCardHeaderView.m in Sources */ = {isa = PBXBuildFile; fileRef = 529CCB9023BE910500A8DBDD /* JPPaymentMethodsCardHeaderView.m */; };
 		529CCB9523BE91CA00A8DBDD /* JPCardView.h in Headers */ = {isa = PBXBuildFile; fileRef = 529CCB9323BE91CA00A8DBDD /* JPCardView.h */; };
 		529CCB9623BE91CA00A8DBDD /* JPCardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 529CCB9423BE91CA00A8DBDD /* JPCardView.m */; };
-		52B4CAD4241FAEBB009C28DC /* JPThemable.h in Headers */ = {isa = PBXBuildFile; fileRef = 52B4CAD3241FAEBB009C28DC /* JPThemable.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		52B4CAD4241FAEBB009C28DC /* JPThemable.h in Headers */ = {isa = PBXBuildFile; fileRef = 52B4CAD3241FAEBB009C28DC /* JPThemable.h */; };
 		52B4CAE2241FB93D009C28DC /* JPSection.m in Sources */ = {isa = PBXBuildFile; fileRef = 52B4CAD9241FB93D009C28DC /* JPSection.m */; };
-		52B4CAE3241FB93D009C28DC /* JPSection.h in Headers */ = {isa = PBXBuildFile; fileRef = 52B4CADA241FB93D009C28DC /* JPSection.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		52B4CAE3241FB93D009C28DC /* JPSection.h in Headers */ = {isa = PBXBuildFile; fileRef = 52B4CADA241FB93D009C28DC /* JPSection.h */; };
 		52B74D9023F98B4C009FE38C /* JPTransactionPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = 52B74D7623F98B4C009FE38C /* JPTransactionPresenter.m */; };
 		52B74D9123F98B4C009FE38C /* JPTransactionViewModel.h in Headers */ = {isa = PBXBuildFile; fileRef = 52B74D7823F98B4C009FE38C /* JPTransactionViewModel.h */; };
 		52B74D9223F98B4C009FE38C /* JPTransactionViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 52B74D7923F98B4C009FE38C /* JPTransactionViewModel.m */; };
@@ -461,30 +465,29 @@
 		9930A0E42AAF53100090D164 /* JPRecommendationRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 9930A0E02AAF53100090D164 /* JPRecommendationRequest.m */; };
 		9930A0E52AAF53100090D164 /* JPRecommendationRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 9930A0E12AAF53100090D164 /* JPRecommendationRequest.h */; };
 		9930A0E92AB087480090D164 /* JPRecommendationService.m in Sources */ = {isa = PBXBuildFile; fileRef = 9930A0E82AB087480090D164 /* JPRecommendationService.m */; };
-		9992F5262D68AFE4002B62CC /* JPAdministrativeDivision.h in Headers */ = {isa = PBXBuildFile; fileRef = 9992F5232D68AFE4002B62CC /* JPAdministrativeDivision.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		9992F5262D68AFE4002B62CC /* JPAdministrativeDivision.h in Headers */ = {isa = PBXBuildFile; fileRef = 9992F5232D68AFE4002B62CC /* JPAdministrativeDivision.h */; };
 		9992F5272D68AFE4002B62CC /* JPAdministrativeDivision.m in Sources */ = {isa = PBXBuildFile; fileRef = 9992F5242D68AFE4002B62CC /* JPAdministrativeDivision.m */; };
-		A75B30A84D6EC90F215C4F8B /* JPTokenRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B3644FEBBF9060D49B2FD /* JPTokenRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A75B30A84D6EC90F215C4F8B /* JPTokenRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B3644FEBBF9060D49B2FD /* JPTokenRequest.h */; };
 		A75B30E92E44A7250BD2A808 /* JPSaveCardRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B3E38A919ED0FF9C88D57 /* JPSaveCardRequest.m */; };
 		A75B324EEC3B9283B1712A07 /* JPSessionConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B3E7A51C1D60337A65E32 /* JPSessionConfiguration.m */; };
 		A75B333340CEAB7B0E418934 /* JPApplePayRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B394953AC58E030F8CADF /* JPApplePayRequest.m */; };
-		A75B334919946DAC47C32566 /* JPSaveCardRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B3D5F0517A224048646EC /* JPSaveCardRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A75B334919946DAC47C32566 /* JPSaveCardRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B3D5F0517A224048646EC /* JPSaveCardRequest.h */; };
 		A75B3412E16AEE697B08330A /* JPRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B3F6D0368B16B90E91168 /* JPRequest.m */; };
-		A75B343052DC99A9D9B31149 /* JPSession.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B320EAB116473A39CFCC4 /* JPSession.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A75B343052DC99A9D9B31149 /* JPSession.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B320EAB116473A39CFCC4 /* JPSession.h */; };
 		A75B34B303EB82FC765660DC /* JPTokenRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B31A994AA449F1CDFC9EC /* JPTokenRequest.m */; };
-		A75B352705C46C769B528DE0 /* JPPaymentRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B3A73666806B3E4B9042A /* JPPaymentRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		A75B3582EFE2C3CD4554EB3D /* JP3DSecureAuthenticationResult.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B390B0C47A007FDDF6711 /* JP3DSecureAuthenticationResult.m */; };
-		A75B367CC8847FECF6D5D61A /* JPApplePayRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B37F24044357424FB12DC /* JPApplePayRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A75B352705C46C769B528DE0 /* JPPaymentRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B3A73666806B3E4B9042A /* JPPaymentRequest.h */; };
+		A75B367CC8847FECF6D5D61A /* JPApplePayRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B37F24044357424FB12DC /* JPApplePayRequest.h */; };
 		A75B3769AB27BA81FBF017BE /* JPApiService.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B379FC7850DFE2C864110 /* JPApiService.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		A75B38339C5BC8CA80EE4ABC /* JPCheckCardRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B360FE17BBD2B1C94763D /* JPCheckCardRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		144C4539634B170E604BA7CD /* JPApiService+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = 0693B2A2A5D9EF6510A30FA8 /* JPApiService+Internal.h */; };
+		A75B38339C5BC8CA80EE4ABC /* JPCheckCardRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B360FE17BBD2B1C94763D /* JPCheckCardRequest.h */; };
 		A75B39732D7E17CB64A95B49 /* JPPaymentRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B3A05BCC328B1D714AE05 /* JPPaymentRequest.m */; };
 		A75B39B34E1A96B8968281ED /* JPCheckCardRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B3CEBCFA54CB571FFFF7B /* JPCheckCardRequest.m */; };
-		A75B3A7DE1B807EF8BD12E41 /* JPRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B3665E937D508A5B90FD3 /* JPRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A75B3A7DE1B807EF8BD12E41 /* JPRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B3665E937D508A5B90FD3 /* JPRequest.h */; };
 		A75B3AD5F8743986D4F254A9 /* JPSessionConfiguration.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B372E8032A197D1EC2507 /* JPSessionConfiguration.h */; };
-		A75B3B7A45E6C51373157126 /* JP3DSecureAuthenticationResult.h in Headers */ = {isa = PBXBuildFile; fileRef = A75B31AD376CC9B9B00F4302 /* JP3DSecureAuthenticationResult.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A75B3FB7980DC7CC153F9204 /* JPApiService.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B3B523C4EF504C4CCC82D /* JPApiService.m */; };
 		A75B3FC43AFB859D7E8A504D /* JPSession.m in Sources */ = {isa = PBXBuildFile; fileRef = A75B34102B39C638D6972605 /* JPSession.m */; };
 		AD0F05A7286B67D600470534 /* JPComplete3DS2Request.m in Sources */ = {isa = PBXBuildFile; fileRef = AD0F05A5286B67D600470534 /* JPComplete3DS2Request.m */; };
-		AD0F05A8286B67D600470534 /* JPComplete3DS2Request.h in Headers */ = {isa = PBXBuildFile; fileRef = AD0F05A6286B67D600470534 /* JPComplete3DS2Request.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AD0F05A8286B67D600470534 /* JPComplete3DS2Request.h in Headers */ = {isa = PBXBuildFile; fileRef = AD0F05A6286B67D600470534 /* JPComplete3DS2Request.h */; };
 		AD0F05B0286B69B800470534 /* JPCardTransactionDetails.h in Headers */ = {isa = PBXBuildFile; fileRef = AD0F05AE286B69B800470534 /* JPCardTransactionDetails.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		AD0F05B1286B69B800470534 /* JPCardTransactionDetails.m in Sources */ = {isa = PBXBuildFile; fileRef = AD0F05AF286B69B800470534 /* JPCardTransactionDetails.m */; };
 		AD13DC0828831297002B82CD /* JPNetworkTimeout.m in Sources */ = {isa = PBXBuildFile; fileRef = AD13DC0628831297002B82CD /* JPNetworkTimeout.m */; };
@@ -534,10 +537,12 @@
 		0777B99E247BC9BB00867B9F /* JPCardTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JPCardTest.swift; sourceTree = "<group>"; };
 		0777B9A0247BC9BB00867B9F /* JPAmountTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JPAmountTests.swift; sourceTree = "<group>"; };
 		0777B9A2247BC9BB00867B9F /* JPCardDetailsTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JPCardDetailsTest.swift; sourceTree = "<group>"; };
+		C738AB2704326F3C8F3D6766 /* JPCardNetworkTypeTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JPCardNetworkTypeTest.swift; sourceTree = "<group>"; };
 		0777B9A6247BC9BB00867B9F /* JP3DSConfigurationTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JP3DSConfigurationTest.swift; sourceTree = "<group>"; };
 		0777B9AA247BC9BB00867B9F /* SDKInfoTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SDKInfoTest.swift; sourceTree = "<group>"; };
 		0777B9AC247BC9BB00867B9F /* JPContactInformationTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JPContactInformationTest.swift; sourceTree = "<group>"; };
 		0777B9AE247BC9BB00867B9F /* JPCardStorageTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JPCardStorageTest.swift; sourceTree = "<group>"; };
+		BD2C587857D7BED936E287B4 /* JPKeychainServiceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JPKeychainServiceTest.swift; sourceTree = "<group>"; };
 		0777B9B1247BC9BB00867B9F /* UIImageAdditionsTest.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIImageAdditionsTest.swift; sourceTree = "<group>"; };
 		0777B9B3247BC9BB00867B9F /* UIApplicationAdditionsTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIApplicationAdditionsTests.swift; sourceTree = "<group>"; };
 		0777B9B5247BC9BB00867B9F /* NSBundleAdditionsTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NSBundleAdditionsTests.swift; sourceTree = "<group>"; };
@@ -605,6 +610,7 @@
 		30006F7123F6993A0099F3C5 /* UIViewController+Additions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+Additions.m"; sourceTree = "<group>"; };
 		30006F7323F6993A0099F3C5 /* JPError+Additions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "JPError+Additions.m"; sourceTree = "<group>"; };
 		30006F7423F6993A0099F3C5 /* JPError+Additions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "JPError+Additions.h"; sourceTree = "<group>"; };
+		C95E2EF8B234EEAE2A714C09 /* JPError+Internal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "JPError+Internal.h"; sourceTree = "<group>"; };
 		30006F7623F6993A0099F3C5 /* NSArray+Additions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSArray+Additions.h"; sourceTree = "<group>"; };
 		30006F7723F6993A0099F3C5 /* NSArray+Additions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSArray+Additions.m"; sourceTree = "<group>"; };
 		30006F7923F6993A0099F3C5 /* UIImage+Additions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIImage+Additions.h"; sourceTree = "<group>"; };
@@ -619,7 +625,6 @@
 		30006F8623F6993A0099F3C5 /* UIFont+Additions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIFont+Additions.h"; sourceTree = "<group>"; };
 		30006F8823F6993A0099F3C5 /* CLLocation+Additions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "CLLocation+Additions.h"; sourceTree = "<group>"; };
 		30006F8923F6993A0099F3C5 /* CLLocation+Additions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CLLocation+Additions.m"; sourceTree = "<group>"; };
-		3000725523F6AB540099F3C5 /* JPPaymentMethods.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPPaymentMethods.h; sourceTree = "<group>"; };
 		3000725723F6AB540099F3C5 /* JPSDKInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPSDKInfo.h; sourceTree = "<group>"; };
 		3000725823F6AB540099F3C5 /* JPSDKInfo.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPSDKInfo.m; sourceTree = "<group>"; };
 		3000725D23F6AB540099F3C5 /* JPCardStorage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPCardStorage.h; sourceTree = "<group>"; };
@@ -685,6 +690,7 @@
 		3000737A23FBECCE0099F3C5 /* JP3DSConfiguration.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JP3DSConfiguration.m; sourceTree = "<group>"; };
 		3000737B23FBECCE0099F3C5 /* JP3DSConfiguration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JP3DSConfiguration.h; sourceTree = "<group>"; };
 		3000738923FBEDC80099F3C5 /* JPCardTransactionService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPCardTransactionService.h; sourceTree = "<group>"; };
+		E396FEA1AA327BC8C4A9A711 /* JPCardTransactionService+Internal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "JPCardTransactionService+Internal.h"; sourceTree = "<group>"; };
 		3000738A23FBEDC80099F3C5 /* JPCardTransactionService.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPCardTransactionService.m; sourceTree = "<group>"; };
 		300F938324C9B4A4003DECA5 /* JPPaymentRequestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JPPaymentRequestTests.swift; sourceTree = "<group>"; };
 		300F938524C9B9A0003DECA5 /* JPSaveCardRequestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JPSaveCardRequestTests.swift; sourceTree = "<group>"; };
@@ -874,6 +880,7 @@
 		449211672469E8DD00DF6D14 /* Typedefs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Typedefs.h; sourceTree = "<group>"; };
 		449211692469ED9A00DF6D14 /* JPCardExpirationStatus.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JPCardExpirationStatus.h; sourceTree = "<group>"; };
 		4492116B2469EDB300DF6D14 /* JPCardNetworkType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JPCardNetworkType.h; sourceTree = "<group>"; };
+		B05C873849204122A62477B5 /* JPCardNetworkType.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JPCardNetworkType.m; sourceTree = "<group>"; };
 		4492116D2469F19100DF6D14 /* JPCardPatternType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JPCardPatternType.h; sourceTree = "<group>"; };
 		4492116F2469F77900DF6D14 /* JPInputType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JPInputType.h; sourceTree = "<group>"; };
 		44921171246A001700DF6D14 /* JPInputFieldDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JPInputFieldDelegate.h; sourceTree = "<group>"; };
@@ -982,7 +989,6 @@
 		9992F5232D68AFE4002B62CC /* JPAdministrativeDivision.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPAdministrativeDivision.h; sourceTree = "<group>"; };
 		9992F5242D68AFE4002B62CC /* JPAdministrativeDivision.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPAdministrativeDivision.m; sourceTree = "<group>"; };
 		A75B31A994AA449F1CDFC9EC /* JPTokenRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPTokenRequest.m; sourceTree = "<group>"; };
-		A75B31AD376CC9B9B00F4302 /* JP3DSecureAuthenticationResult.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JP3DSecureAuthenticationResult.h; sourceTree = "<group>"; };
 		A75B320EAB116473A39CFCC4 /* JPSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPSession.h; sourceTree = "<group>"; };
 		A75B34102B39C638D6972605 /* JPSession.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPSession.m; sourceTree = "<group>"; };
 		A75B360FE17BBD2B1C94763D /* JPCheckCardRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPCheckCardRequest.h; sourceTree = "<group>"; };
@@ -990,8 +996,8 @@
 		A75B3665E937D508A5B90FD3 /* JPRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPRequest.h; sourceTree = "<group>"; };
 		A75B372E8032A197D1EC2507 /* JPSessionConfiguration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPSessionConfiguration.h; sourceTree = "<group>"; };
 		A75B379FC7850DFE2C864110 /* JPApiService.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPApiService.h; sourceTree = "<group>"; };
+		0693B2A2A5D9EF6510A30FA8 /* JPApiService+Internal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "JPApiService+Internal.h"; sourceTree = "<group>"; };
 		A75B37F24044357424FB12DC /* JPApplePayRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPApplePayRequest.h; sourceTree = "<group>"; };
-		A75B390B0C47A007FDDF6711 /* JP3DSecureAuthenticationResult.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JP3DSecureAuthenticationResult.m; sourceTree = "<group>"; };
 		A75B394953AC58E030F8CADF /* JPApplePayRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPApplePayRequest.m; sourceTree = "<group>"; };
 		A75B3A05BCC328B1D714AE05 /* JPPaymentRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPPaymentRequest.m; sourceTree = "<group>"; };
 		A75B3A73666806B3E4B9042A /* JPPaymentRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPPaymentRequest.h; sourceTree = "<group>"; };
@@ -1194,6 +1200,7 @@
 			isa = PBXGroup;
 			children = (
 				0777B9A2247BC9BB00867B9F /* JPCardDetailsTest.swift */,
+				C738AB2704326F3C8F3D6766 /* JPCardNetworkTypeTest.swift */,
 			);
 			path = JPCardDetails;
 			sourceTree = "<group>";
@@ -1226,6 +1233,7 @@
 			isa = PBXGroup;
 			children = (
 				0777B9AE247BC9BB00867B9F /* JPCardStorageTest.swift */,
+				BD2C587857D7BED936E287B4 /* JPKeychainServiceTest.swift */,
 			);
 			path = CardStorage;
 			sourceTree = "<group>";
@@ -1549,6 +1557,7 @@
 			isa = PBXGroup;
 			children = (
 				A75B379FC7850DFE2C864110 /* JPApiService.h */,
+				0693B2A2A5D9EF6510A30FA8 /* JPApiService+Internal.h */,
 				A75B3B523C4EF504C4CCC82D /* JPApiService.m */,
 				A75B3851E5E6D32F5A33F84E /* Session */,
 			);
@@ -1651,6 +1660,7 @@
 			isa = PBXGroup;
 			children = (
 				30006F7423F6993A0099F3C5 /* JPError+Additions.h */,
+				C95E2EF8B234EEAE2A714C09 /* JPError+Internal.h */,
 				30006F7323F6993A0099F3C5 /* JPError+Additions.m */,
 			);
 			name = JPError;
@@ -1761,7 +1771,6 @@
 				30489AD32460737A0085B4F2 /* Error */,
 				AD13DC0528831297002B82CD /* NetworkTimeout */,
 				3000727923F6AB550099F3C5 /* PaymentMethod */,
-				3000725423F6AB540099F3C5 /* PaymentMethods */,
 				52D23DA725248A9D007C79EB /* PaymentShippingMethod */,
 				52D23DAA25248A9D007C79EB /* PaymentSummaryItem */,
 				3000731423FA9BBC0099F3C5 /* PostalAddress */,
@@ -1784,14 +1793,6 @@
 				3000726523F6AB540099F3C5 /* ValidationResult */,
 			);
 			path = Models;
-			sourceTree = "<group>";
-		};
-		3000725423F6AB540099F3C5 /* PaymentMethods */ = {
-			isa = PBXGroup;
-			children = (
-				3000725523F6AB540099F3C5 /* JPPaymentMethods.h */,
-			);
-			path = PaymentMethods;
 			sourceTree = "<group>";
 		};
 		3000725623F6AB540099F3C5 /* SDKInfo */ = {
@@ -1992,6 +1993,7 @@
 				300072AD23F6AB560099F3C5 /* JPCardDetails.m */,
 				449211692469ED9A00DF6D14 /* JPCardExpirationStatus.h */,
 				4492116B2469EDB300DF6D14 /* JPCardNetworkType.h */,
+				B05C873849204122A62477B5 /* JPCardNetworkType.m */,
 			);
 			path = CardDetails;
 			sourceTree = "<group>";
@@ -2114,6 +2116,7 @@
 			isa = PBXGroup;
 			children = (
 				3000738923FBEDC80099F3C5 /* JPCardTransactionService.h */,
+				E396FEA1AA327BC8C4A9A711 /* JPCardTransactionService+Internal.h */,
 				3000738A23FBEDC80099F3C5 /* JPCardTransactionService.m */,
 				99829B942A9F753B00D3499B /* JPCardTransactionType.h */,
 			);
@@ -3355,8 +3358,6 @@
 				446002C0293036D7005FBCBD /* JPPreAuthRequest.m */,
 				446002BD293036D7005FBCBD /* JPPreAuthTokenRequest.h */,
 				446002C1293036D7005FBCBD /* JPPreAuthTokenRequest.m */,
-				A75B31AD376CC9B9B00F4302 /* JP3DSecureAuthenticationResult.h */,
-				A75B390B0C47A007FDDF6711 /* JP3DSecureAuthenticationResult.m */,
 				A75B37F24044357424FB12DC /* JPApplePayRequest.h */,
 				A75B394953AC58E030F8CADF /* JPApplePayRequest.m */,
 				A75B360FE17BBD2B1C94763D /* JPCheckCardRequest.h */,
@@ -3505,6 +3506,7 @@
 				30221C8523FFBFAD00BF2823 /* JPCardCustomizationPatternCell.h in Headers */,
 				30D61D5423BB741A004E5CEE /* JPPaymentMethodsPresenter.h in Headers */,
 				3000738B23FBEDC80099F3C5 /* JPCardTransactionService.h in Headers */,
+				DC51F72078BCD24ABCBB8837 /* JPCardTransactionService+Internal.h in Headers */,
 				446002C4293036D7005FBCBD /* JPPreAuthRequest.h in Headers */,
 				30D61DE523BE3976004E5CEE /* JPPaymentMethodsHeaderView.h in Headers */,
 				4428AF152B06262E00DCE4FB /* JPTransactionOptimisation.h in Headers */,
@@ -3598,10 +3600,10 @@
 				AD0F05A8286B67D600470534 /* JPComplete3DS2Request.h in Headers */,
 				30006F2123F6971B0099F3C5 /* JPSliderPresentationController.h in Headers */,
 				30006F9523F6993A0099F3C5 /* JPError+Additions.h in Headers */,
+				EB7FA02D46FBB97EEC0C3A30 /* JPError+Internal.h in Headers */,
 				4431198D24B3345200BF961C /* JPRequest+Additions.h in Headers */,
 				440741932F340B9300347783 /* JPThreeDSecureResult.h in Headers */,
 				30221C5323FE7F6300BF2823 /* JPCardCustomizationHeaderCell.h in Headers */,
-				300072BA23F6AB560099F3C5 /* JPPaymentMethods.h in Headers */,
 				300072EE23F6AB560099F3C5 /* JPCardNetwork.h in Headers */,
 				30006FA123F6993A0099F3C5 /* UIFont+Additions.h in Headers */,
 				30006F8B23F6993A0099F3C5 /* UIView+Additions.h in Headers */,
@@ -3635,6 +3637,7 @@
 				44921172246A001700DF6D14 /* JPInputFieldDelegate.h in Headers */,
 				4480E1F829FB1402000712E4 /* JPConfiguration+Additions.h in Headers */,
 				A75B3769AB27BA81FBF017BE /* JPApiService.h in Headers */,
+				144C4539634B170E604BA7CD /* JPApiService+Internal.h in Headers */,
 				4421E2D92E6F8B9D009BA64F /* PKContact+Additions.h in Headers */,
 				4421E2DA2E6F8B9D009BA64F /* CNPostalAddress+Additions.h in Headers */,
 				4421E2DB2E6F8B9D009BA64F /* PKPayment+Additions.h in Headers */,
@@ -3652,7 +3655,6 @@
 				A75B334919946DAC47C32566 /* JPSaveCardRequest.h in Headers */,
 				A75B38339C5BC8CA80EE4ABC /* JPCheckCardRequest.h in Headers */,
 				A75B367CC8847FECF6D5D61A /* JPApplePayRequest.h in Headers */,
-				A75B3B7A45E6C51373157126 /* JP3DSecureAuthenticationResult.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3796,6 +3798,7 @@
 			files = (
 				300072C623F6AB560099F3C5 /* JPValidationResult.m in Sources */,
 				300072F623F6AB560099F3C5 /* JPCardDetails.m in Sources */,
+				0D21D1E5D42C68266A944B20 /* JPCardNetworkType.m in Sources */,
 				300072BC23F6AB560099F3C5 /* JPSDKInfo.m in Sources */,
 				30006F5C23F698A20099F3C5 /* JPRoundedCornerView.m in Sources */,
 				3000733523FA9C1C0099F3C5 /* JPRequestEnricher.m in Sources */,
@@ -3968,7 +3971,6 @@
 				A75B39B34E1A96B8968281ED /* JPCheckCardRequest.m in Sources */,
 				52D23DAD25248A9D007C79EB /* JPPaymentShippingMethod.m in Sources */,
 				A75B333340CEAB7B0E418934 /* JPApplePayRequest.m in Sources */,
-				A75B3582EFE2C3CD4554EB3D /* JP3DSecureAuthenticationResult.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3982,6 +3984,7 @@
 				0777B9E7247BC9BB00867B9F /* JPCardValidationServiceTest.swift in Sources */,
 				0777B9F4247BC9BB00867B9F /* JPAmountTests.swift in Sources */,
 				0777B9F5247BC9BB00867B9F /* JPCardDetailsTest.swift in Sources */,
+				7232B222091054BDDE56E37B /* JPCardNetworkTypeTest.swift in Sources */,
 				30D3642324B873DF0029BC86 /* JPPrimaryAccountDetailsTest.swift in Sources */,
 				0777BA04247BC9BB00867B9F /* JPTransactionInteractorMock.swift in Sources */,
 				0777BA0D247BC9BB00867B9F /* JPCardCustomizationInteractorTest.swift in Sources */,
@@ -4005,6 +4008,7 @@
 				44F8C725304ED58100100B15 /* JPDsCertificatesResponseTests.swift in Sources */,
 				446A946A2E3169F400BAC4F8 /* Helpers.swift in Sources */,
 				0777B9FB247BC9BB00867B9F /* JPCardStorageTest.swift in Sources */,
+				7A7A6527785582B209D435E3 /* JPKeychainServiceTest.swift in Sources */,
 				0777BA12247BC9BB00867B9F /* JPPaymentMethodsInteractorMock.swift in Sources */,
 				30D3640E24B873790029BC86 /* UIColorAdditionsTest.swift in Sources */,
 				44F8C723304ED56F00100B15 /* JPDsCertificateEntryTests.swift in Sources */,

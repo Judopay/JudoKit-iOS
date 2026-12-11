@@ -23,11 +23,11 @@
 //  SOFTWARE.
 
 #import "JPApiService.h"
-#import "JP3DSecureAuthenticationResult.h"
+#import "JPApiService+Internal.h"
 #import "JPApplePayRequest.h"
 #import "JPCheckCardRequest.h"
 #import "JPComplete3DS2Request.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPPaymentRequest.h"
 #import "JPPreAuthApplePayRequest.h"
 #import "JPPreAuthRequest.h"
@@ -141,18 +141,6 @@ typedef NS_ENUM(NSUInteger, JPHTTPMethod) {
     NSDictionary *parameters = [request _jp_toDictionary];
     [self performRequestWithMethod:JPHTTPMethodPOST
                           endpoint:kPreauthEndpoint
-                        parameters:parameters
-                     andCompletion:completion];
-}
-
-- (void)invokeComplete3dSecureWithReceiptId:(NSString *)receiptId
-                       authenticationResult:(JP3DSecureAuthenticationResult *)result
-                              andCompletion:(JPCompletionBlock)completion {
-
-    NSString *endpoint = [NSString stringWithFormat:@"%@/%@", kTransactionsEndpoint, receiptId];
-    NSDictionary *parameters = [result _jp_toDictionary];
-    [self performRequestWithMethod:JPHTTPMethodPUT
-                          endpoint:endpoint
                         parameters:parameters
                      andCompletion:completion];
 }

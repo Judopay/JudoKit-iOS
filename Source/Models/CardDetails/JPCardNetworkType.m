@@ -1,8 +1,8 @@
 //
-//  JP3DSecureAuthenticationResult.m
+//  JPCardNetworkType.m
 //  JudoKit_iOS
 //
-//  Copyright (c) 2020 Alternative Payments Ltd
+//  Copyright (c) 2026 Alternative Payments Ltd
 //
 //  Permission is hereby granted, free of charge, to any person obtaining a copy
 //  of this software and associated documentation files (the "Software"), to deal
@@ -22,19 +22,39 @@
 //  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 //  SOFTWARE.
 
-#import "JP3DSecureAuthenticationResult.h"
+#import "JPCardNetworkType.h"
 
-@implementation JP3DSecureAuthenticationResult
+JPCardNetworkType JPCardNetworkTypeFromJudoCardType(NSInteger judoCardType) {
+    switch (judoCardType) {
+        case 1:  // Visa
+        case 3:  // Visa Electron
+        case 11: // Visa Debit
+        case 13: // Visa Purchasing
+            return JPCardNetworkTypeVisa;
 
-#pragma mark - Initializers
+        case 2:  // Mastercard
+        case 12: // Mastercard Debit
+            return JPCardNetworkTypeMasterCard;
 
-- (nonnull instancetype)initWithPaRes:(nonnull NSString *)paRes
-                                andMd:(nullable NSString *)md {
-    if (self = [super init]) {
-        _paRes = paRes;
-        _md = md;
+        case 10:
+            return JPCardNetworkTypeMaestro;
+
+        case 8:
+            return JPCardNetworkTypeAMEX;
+
+        case 7:
+            return JPCardNetworkTypeChinaUnionPay;
+
+        case 9:
+            return JPCardNetworkTypeJCB;
+
+        case 14:
+            return JPCardNetworkTypeDiscover;
+
+        case 17:
+            return JPCardNetworkTypeDinersClub;
+
+        default:
+            return JPCardNetworkTypeUnknown;
     }
-    return self;
 }
-
-@end

@@ -28,7 +28,7 @@
 #import "JPCardNetwork.h"
 #import "JPConstants.h"
 #import "JPCountry.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPValidationResult.h"
 #import "NSString+Additions.h"
 

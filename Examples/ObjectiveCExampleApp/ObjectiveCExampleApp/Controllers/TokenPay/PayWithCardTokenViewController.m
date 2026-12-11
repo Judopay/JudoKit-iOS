@@ -24,6 +24,7 @@
 
 #import "PayWithCardTokenViewController.h"
 #import "Settings.h"
+#import "LoadingButton.h"
 #import "UIViewController+Additions.h"
 
 @import JudoKit_iOS;
@@ -32,8 +33,8 @@
 
 @property (strong, nonatomic) IBOutlet UIButton *createCardTokenButton;
 
-@property (strong, nonatomic) IBOutlet JPLoadingButton *payWithCardTokenButton;
-@property (strong, nonatomic) IBOutlet JPLoadingButton *preAuthWithCardTokenButton;
+@property (strong, nonatomic) IBOutlet LoadingButton *payWithCardTokenButton;
+@property (strong, nonatomic) IBOutlet LoadingButton *preAuthWithCardTokenButton;
 
 @property (weak, nonatomic) IBOutlet UITextField *cardNetworkTextField;
 @property (weak, nonatomic) IBOutlet UITextField *cardTokenTextField;
@@ -200,7 +201,7 @@
     }
 
     details.cardToken = self.cardTokenTextField.text;
-    details.cardType = @(self.cardNetworkTextField.text.integerValue)._jp_toCardNetworkType;
+    details.cardType = JPCardNetworkTypeFromJudoCardType(self.cardNetworkTextField.text.integerValue);
     details.securityCode = secureCode;
     details.cardholderName = self.cardholderNameTextField.text;
 

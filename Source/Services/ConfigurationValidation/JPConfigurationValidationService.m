@@ -28,7 +28,7 @@
 #import "JPApplePayService.h"
 #import "JPConfiguration.h"
 #import "JPConstants.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPPaymentMethod.h"
 #import "JPRecommendationConfiguration.h"
 #import "JPRecurringPaymentSummaryItem.h"

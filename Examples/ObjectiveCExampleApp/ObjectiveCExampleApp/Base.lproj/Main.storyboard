@@ -339,7 +339,7 @@
                                                     </stepper>
                                                 </subviews>
                                             </stackView>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7vn-u5-ZEu" customClass="JPLoadingButton">
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7vn-u5-ZEu" customClass="LoadingButton">
                                                 <rect key="frame" x="0.0" y="622.5" width="605" height="46"/>
                                                 <color key="backgroundColor" systemColor="labelColor"/>
                                                 <constraints>
@@ -361,7 +361,7 @@
                                                     <action selector="payWithCardToken:" destination="UWo-Q7-j0K" eventType="touchUpInside" id="Gg7-RB-NJe"/>
                                                 </connections>
                                             </button>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OpB-Xl-UI3" customClass="JPLoadingButton">
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OpB-Xl-UI3" customClass="LoadingButton">
                                                 <rect key="frame" x="0.0" y="692.5" width="605" height="46"/>
                                                 <color key="backgroundColor" systemColor="labelColor"/>
                                                 <constraints>
@@ -485,7 +485,7 @@
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="gB7-OJ-fpW">
                                 <rect key="frame" x="37" y="256.5" width="301" height="154"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9M5-RS-0Zi" customClass="JPLoadingButton">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9M5-RS-0Zi" customClass="LoadingButton">
                                         <rect key="frame" x="0.0" y="0.0" width="301" height="46"/>
                                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
@@ -507,7 +507,7 @@
                                             <action selector="payWithCard:" destination="aAh-VN-Jhb" eventType="touchUpInside" id="LkW-MM-gPJ"/>
                                         </connections>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Zpm-JD-nhS" customClass="JPLoadingButton">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Zpm-JD-nhS" customClass="LoadingButton">
                                         <rect key="frame" x="0.0" y="54" width="301" height="46"/>
                                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="PreAuth with card ">
@@ -526,7 +526,7 @@
                                             <action selector="preAuthWithCard:" destination="aAh-VN-Jhb" eventType="touchUpInside" id="BkL-Lc-Z1V"/>
                                         </connections>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qTq-jP-z2U" userLabel="Check Card Button" customClass="JPLoadingButton">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qTq-jP-z2U" userLabel="Check Card Button" customClass="LoadingButton">
                                         <rect key="frame" x="0.0" y="108" width="301" height="46"/>
                                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <state key="normal" title="Check card ">

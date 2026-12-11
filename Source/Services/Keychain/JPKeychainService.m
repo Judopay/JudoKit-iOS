@@ -30,6 +30,30 @@
     return status == noErr;
 }
 
+// The property-list types the SDK stores. Values archived by earlier SDK versions use the same
+// types, so they still unarchive.
++ (NSSet<Class> *)storableClasses {
+    return [NSSet setWithObjects:NSArray.class, NSDictionary.class, NSString.class, NSNumber.class, nil];
+}
+
++ (NSData *)archivedDataWithObject:(id)object {
+    NSError *error = nil;
+    NSData *data = [NSKeyedArchiver archivedDataWithRootObject:object requiringSecureCoding:YES error:&error];
+    if (!data) {
+        NSLog(@"Archiving failed with error %@", error);
+    }
+    return data;
+}
+
++ (id)objectWithArchivedData:(NSData *)data {
+    NSError *error = nil;
+    id object = [NSKeyedUnarchiver unarchivedObjectOfClasses:self.storableClasses fromData:data error:&error];
+    if (!object) {
+        NSLog(@"Unarchiving failed with error %@", error);
+    }
+    return object;
+}
+
 + (NSMutableDictionary *)keychainQueryForKey:(NSString *)key {
     return [@{(__bridge id)kSecClass : (__bridge id)kSecClassGenericPassword,
               (__bridge id)kSecAttrService : key,
@@ -38,10 +62,16 @@
 }
 
 + (BOOL)saveObject:(id)object forKey:(NSString *)key {
+    // Archive first, so a failure leaves the stored value untouched.
+    NSData *data = [self archivedDataWithObject:object];
+    if (!data) {
+        return NO;
+    }
+
     NSMutableDictionary *keychainQuery = [self keychainQueryForKey:key];
     [self deleteObjectForKey:key];
 
-    [keychainQuery setObject:[NSKeyedArchiver archivedDataWithRootObject:object] forKey:(__bridge id)kSecValueData];
+    [keychainQuery setObject:data forKey:(__bridge id)kSecValueData];
     return [self checkOSStatus:SecItemAdd((__bridge CFDictionaryRef)keychainQuery, NULL)];
 }
 
@@ -56,14 +86,7 @@
     CFDataRef keyData = NULL;
 
     if ([self checkOSStatus:SecItemCopyMatching((__bridge CFDictionaryRef)keychainQuery, (CFTypeRef *)&keyData)]) {
-        @try {
-            object = [NSKeyedUnarchiver unarchiveObjectWithData:(__bridge NSData *)keyData];
-        }
-        @catch (NSException *exception) {
-            NSLog(@"Unarchiving for key %@ failed with exception %@", key, exception.name);
-            object = nil;
-        }
-        @finally {}
+        object = [self objectWithArchivedData:(__bridge NSData *)keyData];
     }
 
     if (keyData) {

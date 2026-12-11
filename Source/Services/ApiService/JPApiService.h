@@ -27,18 +27,7 @@
 
 @protocol JPAuthorization;
 
-@class JPPaymentRequest,
-    JPPreAuthRequest,
-    JPRequest,
-    JPTokenRequest,
-    JPPreAuthTokenRequest,
-    JPApplePayRequest,
-    JPPreAuthApplePayRequest,
-    JPCheckCardRequest,
-    JPSaveCardRequest,
-    JPComplete3DS2Request,
-    JPSubProductInfo,
-    JP3DSecureAuthenticationResult;
+@class JPSubProductInfo;
 
 @interface JPApiService : NSObject
 
@@ -66,78 +55,6 @@
                                   isSandboxed:(BOOL)sandboxed;
 
 /**
- * A method that invokes a payment transaction
- *
- * @param request - an instance of JPPaymentRequest describing the payment request
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokePaymentWithRequest:(nonnull JPPaymentRequest *)request
-                   andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
- * A method that invokes a pre-auth transaction
- *
- * @param request - an instance of JPPreAuthRequest describing the pre-auth request
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokePreAuthPaymentWithRequest:(nonnull JPPreAuthRequest *)request
-                          andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
- * A method that invokes a token payment transaction
- *
- * @param request - an instance of JPTokenRequest describing the token payment request
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokeTokenPaymentWithRequest:(nonnull JPTokenRequest *)request
-                        andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
- * A method that invokes a token pre-auth transaction
- *
- * @param request - an instance of JPPreAuthTokenRequest describing the token pre-auth request
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokePreAuthTokenPaymentWithRequest:(nonnull JPPreAuthTokenRequest *)request
-                               andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
- * A method that invokes a save card transaction
- *
- * @param request - an instance of JPSaveCardRequest describing the save card request
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokeSaveCardWithRequest:(nonnull JPSaveCardRequest *)request
-                    andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
- * A method that invokes a check card transaction
- *
- * @param request - an instance of JPCheckCardRequest describing the check card request
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokeCheckCardWithRequest:(nonnull JPCheckCardRequest *)request
-                     andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
- * A method that invokes an Apple Pay payment transaction
- *
- * @param request - an instance of JPApplePayRequest describing the Apple Pay request
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokeApplePayPaymentWithRequest:(nonnull JPApplePayRequest *)request
-                           andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
- * A method that invokes an Apple Pay pre-auth transaction
- *
- * @param request - an instance of JPPreAuthApplePayRequest describing the Apple Pay request
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokePreAuthApplePayPaymentWithRequest:(nonnull JPPreAuthApplePayRequest *)request
-                                  andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
  * A method that invokes a Bank order status, to check the transaction status completed via a Bank app
  *
  * @param orderId - a NSString instance identifying the order
@@ -145,21 +62,6 @@
  */
 - (void)invokeOrderStatusWithOrderId:(nonnull NSString *)orderId
                        andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-/**
- * A method that is called for 3D Secure transactions, after the user authenticates the transaction
- *
- * @param receiptId - the receipt ID obtained from the ACS page
- * @param result - an instance of JP3DSecureAuthenticationResult that describes the authentication result
- * @param completion - the completion block that contains the optional JPResponse or JPError
- */
-- (void)invokeComplete3dSecureWithReceiptId:(nonnull NSString *)receiptId
-                       authenticationResult:(nonnull JP3DSecureAuthenticationResult *)result
-                              andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
-
-- (void)invokeComplete3dSecureTwoWithReceiptId:(nonnull NSString *)receiptId
-                                       request:(nonnull JPComplete3DS2Request *)request
-                                 andCompletion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
 /**
  * A method used to fetch the details of a transaction based on a provided receipt ID
  *
@@ -168,4 +70,5 @@
  */
 - (void)fetchTransactionWithReceiptId:(nonnull NSString *)receiptId
                            completion:(nonnull JPCompletionBlock)completion __attribute__((swift_async(none)));
+
 @end

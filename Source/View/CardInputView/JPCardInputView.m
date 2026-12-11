@@ -130,7 +130,8 @@ static const NSInteger kPhoneCodeMaxLength = 4;
 
     [NSLayoutConstraint activateConstraints:@[ mainContainerTopConstraint, self.mainContainerBottomConstraint ]];
 
-    self.activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
+    self.activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleLarge];
+    self.activityIndicator.color = UIColor.whiteColor;
     self.activityIndicator.translatesAutoresizingMaskIntoConstraints = NO;
 
     [self addSubview:self.activityIndicator];

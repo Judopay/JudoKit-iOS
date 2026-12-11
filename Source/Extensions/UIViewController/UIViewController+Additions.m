@@ -24,13 +24,14 @@
 //
 
 #import "NSString+Additions.h"
+#import "UIApplication+Additions.h"
 #import "UIViewController+Additions.h"
 #import <CoreHaptics/CoreHaptics.h>
 
 @implementation UIViewController (Additions)
 
-- (UIViewController *)parentController {
-    UIViewController *parentController = UIApplication.sharedApplication.keyWindow.rootViewController;
+- (UIViewController *)_jp_parentController {
+    UIViewController *parentController = UIApplication._jp_keyWindow.rootViewController;
     while (parentController.presentedViewController && parentController != parentController.presentedViewController) {
         parentController = parentController.presentedViewController;
     }
@@ -57,7 +58,7 @@
                                                        style:UIAlertActionStyleDefault
                                                      handler:nil];
     [controller addAction:okAction];
-    [self.parentController presentViewController:controller animated:YES completion:nil];
+    [self._jp_parentController presentViewController:controller animated:YES completion:nil];
 }
 
 - (void)_jp_triggerNotificationFeedbackWithType:(UINotificationFeedbackType)type {
@@ -94,7 +95,7 @@
 }
 
 - (CGFloat)_jp_topBarHeight {
-    CGFloat statusBarHeight = UIApplication.sharedApplication.statusBarFrame.size.height;
+    CGFloat statusBarHeight = UIApplication._jp_keyWindow.windowScene.statusBarManager.statusBarFrame.size.height;
     CGFloat navigationBarHeight = self.navigationController.navigationBar.frame.size.height;
     return statusBarHeight + navigationBarHeight;
 }

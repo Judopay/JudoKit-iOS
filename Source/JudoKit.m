@@ -30,7 +30,7 @@
 #import "JPConfiguration+Additions.h"
 #import "JPConfiguration.h"
 #import "JPConfigurationValidationService.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPNavigationController.h"
 #import "JPPaymentMethodsBuilder.h"
 #import "JPPaymentMethodsViewController.h"

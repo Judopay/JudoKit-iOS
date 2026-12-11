@@ -23,13 +23,14 @@
 //  SOFTWARE.
 
 #import "JPCardNetwork.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPResponse.h"
 #import "NSString+Additions.h"
 #import <Judo3DS2_iOS/Judo3DS2_iOS.h>
 
 NSString *const JudoErrorDomain = @"com.judo.error";
 
+// Implements both JPError (Additions), which is public, and JPError (Internal).
 @implementation JPError (Additions)
 
 + (JPError *)invalidTokenPaymentTransactionType {

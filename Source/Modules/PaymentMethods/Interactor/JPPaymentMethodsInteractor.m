@@ -37,7 +37,7 @@
 #import "JPConfiguration.h"
 #import "JPConstants.h"
 #import "JPConsumer.h"
-#import "JPError+Additions.h"
+#import "JPError+Internal.h"
 #import "JPFormatters.h"
 #import "JPPaymentMethod.h"
 #import "JPPresentationMode.h"
