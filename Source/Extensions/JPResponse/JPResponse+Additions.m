@@ -41,7 +41,7 @@ static NSString *const kSoftDeclinedMessage = @"Card declined: Additional custom
     return self.result == JPTransactionResultDeclined && [self.message _jp_isEqualIgnoringCaseToString:kSoftDeclinedMessage] && self.receiptId.length > 0;
 }
 
-- (JPCReqParameters *)cReqParameters {
+- (nullable JPCReqParameters *)cReqParameters {
     NSString *cReq = self.rawData[@"cReq"];
     return [[JPCReqParameters alloc] initWithString:cReq];
 }

@@ -26,43 +26,57 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+static NSString *_Nullable nonEmptyString(id _Nullable value) {
+    return [value isKindOfClass:NSString.class] && [value length] > 0 ? value : nil;
+}
+
 @implementation JPCReqParameters
 
-- (instancetype)initWithString:(NSString *)cReq {
+- (nullable instancetype)initWithString:(nullable NSString *)cReq {
     if (self = [super init]) {
-        NSMutableString *decodedString = [cReq mutableCopy];
-        switch (decodedString.length % 4) {
-            case 0:
-                break; // no padding
-            case 2:
-                [decodedString appendString:@"=="]; // pad with 2
-                break;
-            case 3:
-                [decodedString appendString:@"="]; // pad with 1
-                break;
-            default:
-                return nil; // invalid base64url string
-        }
-        NSData *data = [[NSData alloc] initWithBase64EncodedString:decodedString options:0];
-        NSError *error = nil;
-        NSDictionary *json = @{};
-        if (data) {
-            json = [NSJSONSerialization JSONObjectWithData:data
-                                                   options:NSJSONReadingAllowFragments
-                                                     error:&error];
-        }
+        NSDictionary *json = [JPCReqParameters dictionaryFromBase64URLString:nonEmptyString(cReq)];
 
-        _messageVersion = @"2.1.0";
+        _messageType = nonEmptyString(json[@"messageType"]);
+        _messageVersion = nonEmptyString(json[@"messageVersion"]);
+        _threeDSServerTransID = nonEmptyString(json[@"threeDSServerTransID"]);
+        _acsTransID = nonEmptyString(json[@"acsTransID"]);
 
-        if (!error && json) {
-            _messageType = json[@"messageType"];
-            _messageVersion = json[@"messageVersion"];
-            _threeDSServerTransID = json[@"threeDSServerTransID"];
-            _acsTransID = json[@"acsTransID"];
+        if (!_threeDSServerTransID || !_acsTransID) {
+            return nil; // a challenge cannot be started without both transaction IDs
         }
     }
 
     return self;
+}
+
++ (nullable NSDictionary *)dictionaryFromBase64URLString:(nullable NSString *)string {
+    if (!string) {
+        return nil;
+    }
+
+    NSString *base64 = [string stringByReplacingOccurrencesOfString:@"-" withString:@"+"];
+    base64 = [base64 stringByReplacingOccurrencesOfString:@"_" withString:@"/"];
+
+    switch (base64.length % 4) {
+        case 0:
+            break; // no padding
+        case 2:
+            base64 = [base64 stringByAppendingString:@"=="]; // pad with 2
+            break;
+        case 3:
+            base64 = [base64 stringByAppendingString:@"="]; // pad with 1
+            break;
+        default:
+            return nil; // invalid base64url string
+    }
+
+    NSData *data = [[NSData alloc] initWithBase64EncodedString:base64 options:0];
+    if (!data) {
+        return nil;
+    }
+
+    id json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+    return [json isKindOfClass:NSDictionary.class] ? json : nil;
 }
 
 @end

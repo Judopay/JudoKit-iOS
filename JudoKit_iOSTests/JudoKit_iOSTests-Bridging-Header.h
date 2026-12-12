@@ -9,6 +9,8 @@
 #import "JPPaymentMethodsInteractor.h"
 #import "JPPaymentMethodsViewModel.h"
 #import "JPCardTransactionService.h"
+#import "JPCReqParameters.h"
+#import "JPResponse+Additions.h"
 #import "JPCardTransactionType.h"
 #import "JPTransactionInteractor.h"
 #import "JPCardValidationService.h"

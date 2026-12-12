@@ -28,12 +28,18 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface JPCReqParameters : NSObject
 
-@property (nonatomic, readonly) NSString *messageType;
-@property (nonatomic, readonly) NSString *messageVersion;
+@property (nonatomic, readonly, nullable) NSString *messageType;
+@property (nonatomic, readonly, nullable) NSString *messageVersion;
 @property (nonatomic, readonly) NSString *threeDSServerTransID;
 @property (nonatomic, readonly) NSString *acsTransID;
 
-- (instancetype)initWithString:(NSString *)cReq;
+/**
+ * Decodes a base64url encoded challenge request.
+ *
+ * Returns nil if the value is missing, cannot be decoded, or does not contain the
+ * 3DS Server and ACS transaction IDs that are required to start a challenge.
+ */
+- (nullable instancetype)initWithString:(nullable NSString *)cReq;
 
 @end
 

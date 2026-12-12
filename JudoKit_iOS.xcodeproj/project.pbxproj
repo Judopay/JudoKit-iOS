@@ -395,6 +395,7 @@
 		44CAD1D32E31358600DD174E /* JPCardTransactionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CAD1D12E31358600DD174E /* JPCardTransactionServiceTests.swift */; };
 		44CAD1D52E31358600DD174E /* JPCardTransactionServiceHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CAD1CF2E31358600DD174E /* JPCardTransactionServiceHelperTests.swift */; };
 		44CAD1D62E31358600DD174E /* JP3DSChallengeStatusReceiverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CAD1CE2E31358600DD174E /* JP3DSChallengeStatusReceiverTests.swift */; };
+		44CAD1E12E31358600DD174E /* JPCReqParametersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CAD1E02E31358600DD174E /* JPCReqParametersTests.swift */; };
 		44CD3A792B1F454300002FBB /* JPRecurringPaymentRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 44CD3A742B1F454300002FBB /* JPRecurringPaymentRequest.m */; };
 		44CD3A7A2B1F454300002FBB /* JPRecurringPaymentRequest.h in Headers */ = {isa = PBXBuildFile; fileRef = 44CD3A752B1F454300002FBB /* JPRecurringPaymentRequest.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		44CD3A7B2B1F454300002FBB /* JPRecurringPaymentSummaryItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 44CD3A772B1F454300002FBB /* JPRecurringPaymentSummaryItem.m */; };
@@ -913,6 +914,7 @@
 		44CAD1CE2E31358600DD174E /* JP3DSChallengeStatusReceiverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JP3DSChallengeStatusReceiverTests.swift; sourceTree = "<group>"; };
 		44CAD1CF2E31358600DD174E /* JPCardTransactionServiceHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JPCardTransactionServiceHelperTests.swift; sourceTree = "<group>"; };
 		44CAD1D12E31358600DD174E /* JPCardTransactionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JPCardTransactionServiceTests.swift; sourceTree = "<group>"; };
+		44CAD1E02E31358600DD174E /* JPCReqParametersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JPCReqParametersTests.swift; sourceTree = "<group>"; };
 		44CD3A742B1F454300002FBB /* JPRecurringPaymentRequest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPRecurringPaymentRequest.m; sourceTree = "<group>"; };
 		44CD3A752B1F454300002FBB /* JPRecurringPaymentRequest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JPRecurringPaymentRequest.h; sourceTree = "<group>"; };
 		44CD3A772B1F454300002FBB /* JPRecurringPaymentSummaryItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JPRecurringPaymentSummaryItem.m; sourceTree = "<group>"; };
@@ -3000,6 +3002,7 @@
 				44CAD1CE2E31358600DD174E /* JP3DSChallengeStatusReceiverTests.swift */,
 				44CAD1CF2E31358600DD174E /* JPCardTransactionServiceHelperTests.swift */,
 				44CAD1D12E31358600DD174E /* JPCardTransactionServiceTests.swift */,
+				44CAD1E02E31358600DD174E /* JPCReqParametersTests.swift */,
 			);
 			path = CardTransactionService;
 			sourceTree = "<group>";
@@ -4050,6 +4053,7 @@
 				44CAD1D32E31358600DD174E /* JPCardTransactionServiceTests.swift in Sources */,
 				44CAD1D52E31358600DD174E /* JPCardTransactionServiceHelperTests.swift in Sources */,
 				44CAD1D62E31358600DD174E /* JP3DSChallengeStatusReceiverTests.swift in Sources */,
+				44CAD1E12E31358600DD174E /* JPCReqParametersTests.swift in Sources */,
 				0777B9F3247BC9BB00867B9F /* JPCardTest.swift in Sources */,
 				0777B9FE247BC9BB00867B9F /* NSBundleAdditionsTests.swift in Sources */,
 				300F938E24CADB28003DECA5 /* JPCheckCardRequestTests.swift in Sources */,
