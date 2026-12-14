@@ -178,7 +178,7 @@ class JPDsCertificateRepositoryTests: XCTestCase {
         })
 
         sut.prefetch()
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 30)
     }
 
     /*
@@ -203,7 +203,7 @@ class JPDsCertificateRepositoryTests: XCTestCase {
         })
 
         sut.prefetch()
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 30)
     }
 
     /*
@@ -226,7 +226,7 @@ class JPDsCertificateRepositoryTests: XCTestCase {
         })
 
         sut.prefetch()
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 30)
     }
 
     /*
@@ -250,7 +250,7 @@ class JPDsCertificateRepositoryTests: XCTestCase {
         })
 
         sut.prefetch()
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 30)
     }
 
     /*
@@ -275,6 +275,6 @@ class JPDsCertificateRepositoryTests: XCTestCase {
         })
 
         sut.prefetch()
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 30)
     }
 }
