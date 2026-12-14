@@ -27,7 +27,6 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @class JPSubProductInfo;
-@class TrustKit;
 
 @interface JPQueryStringPair : NSObject
 
@@ -61,7 +60,5 @@ NSString *getIPAddress(void);
 NSString *generateBasicAuthHeader(NSString *token, NSString *secret);
 
 NSString *getSafeStringRepresentation(id object);
-
-TrustKit *makeTrustKit(void);
 
 NS_ASSUME_NONNULL_END

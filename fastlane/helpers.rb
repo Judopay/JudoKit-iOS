@@ -71,16 +71,6 @@ def inject_staging_environment(app:, sdk_root_path:)
       old_string: ".judopay.com",
       new_string: ".#{staging_hostname}"
     )
-    replace(
-      file_path: "#{sdk_root_path}/Source/Services/ApiService/Session/JPSession.m",
-      old_string: "judopay.com",
-      new_string: staging_hostname.to_s
-    )
-    replace(
-      file_path: "#{sdk_root_path}/Source/Services/ApiService/Session/JPSession.m",
-      old_string: "SuY75QgkSNBlMtHNPeW9AayE7KNDAypMBHlJH9GEhXs=",
-      new_string: "MSRt/ad3CuiVlkcO6NMNJPXHjLK3jG6WpBxjSROooTE="
-    )
     puts("Updated provisioning profile specifier and constants for staging environment.")
   end
 end
@@ -90,7 +80,6 @@ def revert_staging_environment(app:, sdk_root_path:)
     force: true,
     files: [
       "#{sdk_root_path}/Source/Models/Constants/JPConstants.h",
-      "#{sdk_root_path}/Source/Services/ApiService/Session/JPSession.m",
       "#{app.project}/project.pbxproj"
     ]
   )

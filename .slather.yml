@@ -16,7 +16,6 @@ ignore:
   - Source/Models/ApplePayWrappers/JPApplePayWrappers.m
   - Source/Models/TransactionEnricher/JPTransactionEnricher.m
   - Source/Models/Section/JPSection.m
-  - TrustKit/*
   - JudoKit_iOSTests/*
   - Examples/*
   - Source/Modules/Transaction/View/Subviews/JPCardInputField.m
