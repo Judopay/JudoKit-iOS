@@ -33,8 +33,8 @@ info "Executing carthage bootstrap..."
 
 cd "${carthage_example_app_dir}" || error "Executing \`cd\` failed"
 
-# Some dependencies (e.g. TrustKit) still target iOS 12, which current Xcode versions no longer
-# build for (the minimum is iOS 15). Raise the deployment target for the Carthage builds only.
+# Safeguard: current Xcode versions no longer build for deployment targets below iOS 15, so force
+# the minimum for any dependency Carthage builds from source. Applies to the Carthage builds only.
 carthage_xcconfig="$(mktemp -t carthage_example)"
 trap 'rm -f "${carthage_xcconfig}"' EXIT
 echo "IPHONEOS_DEPLOYMENT_TARGET = 15.0" > "${carthage_xcconfig}"

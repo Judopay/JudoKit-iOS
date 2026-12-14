@@ -17,15 +17,6 @@
         "revision" : "53e8292982546accc2704eaecdc37039f26ecd3b",
         "version" : "1.1.2"
       }
-    },
-    {
-      "identity" : "trustkit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/datatheorem/TrustKit",
-      "state" : {
-        "revision" : "a94f27be00a9811618ff92f0d3fc40dac8211ba7",
-        "version" : "3.0.7"
-      }
     }
   ],
   "version" : 2

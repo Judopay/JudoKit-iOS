@@ -16,7 +16,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/Judopay/Judo3DS2-iOS", exact: "2.0.0"),
-        .package(url: "https://github.com/datatheorem/TrustKit", from: "3.0.7"),
         .package(
             url: "https://github.com/unravelin/ravelin-encrypt-ios-xcframework-distribution",
             exact: "1.1.2"),
@@ -26,7 +25,6 @@ let package = Package(
             name: "JudoKit_iOS",
             dependencies: [
                 .product(name: "Judo3DS2_iOS", package: "Judo3DS2-iOS"),
-                .product(name: "TrustKit", package: "TrustKit"),
                 .product(
                     name: "RavelinEncrypt", package: "ravelin-encrypt-ios-xcframework-distribution"),
             ],

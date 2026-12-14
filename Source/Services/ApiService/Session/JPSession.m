@@ -32,12 +32,6 @@
 #import "JPSessionConfiguration.h"
 #import "NSObject+Additions.h"
 
-#if SWIFT_PACKAGE
-@import TrustKit;
-#else
-#import <TrustKit/TrustKit.h>
-#endif
-
 #pragma mark - Constants
 
 static NSString *const kAPIVersion = @"6.26.0";
@@ -46,11 +40,10 @@ static NSString *const kBankSaleAPIVersion = @"2.0.0.0";
 static NSString *const kHeaderFieldAPIVersion = @"API-Version";
 static NSString *const kHeaderFieldUserAgent = @"User-Agent";
 
-@interface JPSession () <NSURLSessionDelegate>
+@interface JPSession ()
 @property (nonatomic, strong) JPReachability *reachability;
 @property (nonatomic, strong) JPSessionConfiguration *configuration;
 @property (nonatomic, strong) NSDictionary<NSString *, NSString *> *requestHeaders;
-@property (nonatomic, strong) TrustKit *trustKit;
 @property (nonatomic, strong) NSURLSession *urlSession;
 @end
 
@@ -88,20 +81,13 @@ static NSString *const kHeaderFieldUserAgent = @"User-Agent";
 
 #pragma mark - Lazily loaded properties
 
-- (TrustKit *)trustKit {
-    if (!_trustKit) {
-        _trustKit = makeTrustKit();
-    }
-    return _trustKit;
-}
-
 - (NSURLSession *)urlSession {
     if (!_urlSession) {
         NSURLSessionConfiguration *configuration = NSURLSessionConfiguration.ephemeralSessionConfiguration;
         NSOperationQueue *queue = NSOperationQueue.mainQueue;
 
         _urlSession = [NSURLSession sessionWithConfiguration:configuration
-                                                    delegate:self
+                                                    delegate:nil
                                                delegateQueue:queue];
     }
     return _urlSession;
@@ -200,19 +186,6 @@ static NSString *const kHeaderFieldUserAgent = @"User-Agent";
 
     JPResponse *result = [[JPResponse alloc] initWithDictionary:responseJSON];
     completion(result, nil);
-}
-
-#pragma mark - URLSession SSL pinning
-
-- (void)URLSession:(NSURLSession *)session
-    didReceiveChallenge:(NSURLAuthenticationChallenge *)challenge
-      completionHandler:(void (^)(NSURLSessionAuthChallengeDisposition, NSURLCredential *))completionHandler {
-    // Pass the authentication challenge to the validator; if the validation fails, the connection will be blocked
-    if (![self.trustKit.pinningValidator handleChallenge:challenge completionHandler:completionHandler]) {
-        // TrustKit did not handle this challenge: perhaps it was not for server trust
-        // or the domain was not pinned. Fall back to the default behavior
-        completionHandler(NSURLSessionAuthChallengePerformDefaultHandling, nil);
-    }
 }
 
 @end

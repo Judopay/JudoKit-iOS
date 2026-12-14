@@ -29,12 +29,6 @@
 #import "JPSubProductInfo.h"
 #import "NSString+Additions.h"
 
-#if SWIFT_PACKAGE
-@import TrustKit;
-#else
-#import <TrustKit/TrustKit.h>
-#endif
-
 static NSString *const kCDNPath = @"judokit/ds-certs";
 static NSString *const kHeaderUserAgent = @"User-Agent";
 static NSString *const kHeaderIfNoneMatch = @"If-None-Match";
@@ -45,9 +39,8 @@ static NSString *const kHeaderCacheControl = @"Cache-Control";
 static NSString *const kHeaderAccept = @"Accept";
 static NSString *const kHeaderAcceptValueJSON = @"application/json";
 
-@interface JPDsCdnApiService () <NSURLSessionDelegate>
+@interface JPDsCdnApiService ()
 @property (nonatomic, strong) NSURLSession *session;
-@property (nonatomic, strong) TrustKit *trustKit;
 @property (nonatomic, strong, nullable) JPSubProductInfo *subProductInfo;
 @property (nonatomic, assign) BOOL isSandboxed;
 @end
@@ -63,20 +56,13 @@ static NSString *const kHeaderAcceptValueJSON = @"application/json";
     return self;
 }
 
-- (TrustKit *)trustKit {
-    if (!_trustKit) {
-        _trustKit = makeTrustKit();
-    }
-    return _trustKit;
-}
-
 - (NSURLSession *)session {
     if (!_session) {
         NSURLSessionConfiguration *configuration = NSURLSessionConfiguration.ephemeralSessionConfiguration;
         NSOperationQueue *queue = NSOperationQueue.mainQueue;
 
         _session = [NSURLSession sessionWithConfiguration:configuration
-                                                 delegate:self
+                                                 delegate:nil
                                             delegateQueue:queue];
     }
     return _session;
@@ -128,16 +114,6 @@ static NSString *const kHeaderAcceptValueJSON = @"application/json";
 
                          completion(certsResponse, nil, statusCode);
                      }] resume];
-}
-
-#pragma mark - NSURLSessionDelegate
-
-- (void)URLSession:(NSURLSession *)session
-    didReceiveChallenge:(NSURLAuthenticationChallenge *)challenge
-      completionHandler:(void (^)(NSURLSessionAuthChallengeDisposition, NSURLCredential *))completionHandler {
-    if (![self.trustKit.pinningValidator handleChallenge:challenge completionHandler:completionHandler]) {
-        completionHandler(NSURLSessionAuthChallengePerformDefaultHandling, nil);
-    }
 }
 
 @end
