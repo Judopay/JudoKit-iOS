@@ -55,6 +55,8 @@ jobs:
             urls = ["https://testresults.opnf.net/" + r for r in reports]
             label = re.match(r"opnf-test-results/maestro/[^/]+/([^/]+)/[^/]+/[^/]+/([^/]+)", reports[0]) if reports else None
             name = " ".join(label.groups()) if label else job["name"]
+            short = {"JudoKit-Android android": "JudoKit-Android", "JudoKit-ReactNative ios-react-native": "JudoKit-ReactNative ios"}
+            name = short.get(name, name.replace(" ios-", " "))
             results.append((name, job["conclusion"], flows, urls))
         results.sort()
         lines = ["## Maestro results", "", "| Tests | Result | Flows passed | Report |", "| --- | --- | --- | --- |"]
