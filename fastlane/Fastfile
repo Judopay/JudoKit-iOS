@@ -40,7 +40,7 @@ sample_apps_dir = "#{File.expand_path("..")}/Examples"
 @scripts_dir = "#{File.expand_path("..")}/scripts"
 # The test credentials must stay out of the build: Xcode writes them into the .xctestrun, and the test
 # packages are uploaded as public CI artifacts. They are set empty here because xcodebuild would otherwise
-# take same-named environment variables (CI sets RSA_PUBLIC_KEY and RAVELIN_MOCK_SERVER_URL).
+# take same-named environment variables (CI sets RSA_PUBLIC_KEY, RAVELIN_MOCK_SERVER_URL and FABRICK3DS_*).
 # test_sample_app_firebase adds them when the tests run.
 @ui_tests_xcargs = "-allowProvisioningUpdates #{UI_TEST_CREDENTIALS.keys.map { |key| "#{key}=''" }.join(" ")}"
 @local_env_path = ".env.local"
