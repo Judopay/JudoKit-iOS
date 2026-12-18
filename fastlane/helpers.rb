@@ -1,5 +1,21 @@
 require "fastlane_core/ui/ui"
+require "plist"
 require "rest-client"
+require "tmpdir"
+require "zip"
+
+# The environment variables the sample apps' UI tests read their credentials from, each mapped to the
+# variable that supplies it to fastlane. They reach the tests only when the tests run, never the build.
+UI_TEST_CREDENTIALS = {
+  "TEST_API_JUDO_ID" => "JUDO_API_ID",
+  "TEST_API_TOKEN" => "JUDO_API_TOKEN",
+  "TEST_API_SECRET" => "JUDO_API_SECRET",
+  "RSA_PUBLIC_KEY" => "RSA_PUBLIC_KEY",
+  "RAVELIN_MOCK_SERVER_URL" => "RAVELIN_MOCK_SERVER_URL",
+  "FABRICK3DS_JUDO_ID" => "FABRICK3DS_JUDO_ID",
+  "FABRICK3DS_API_TOKEN" => "FABRICK3DS_API_TOKEN",
+  "FABRICK3DS_API_SECRET" => "FABRICK3DS_API_SECRET"
+}.freeze
 
 def replace(file_path:, old_string:, new_string:)
   # Check if the file exists
@@ -108,10 +124,56 @@ def package_instrumented_tests(app:, test_plan:, input_dir:, output_dir:, output
   # Firebase requires the entire Debug-iphoneos directory and the .xctestrun file
   # BrowserStack requires the Debug-iphoneos/<scheme>-Runner.app directory placed in the root of the zip file and the .xctestrun file
   Dir.chdir(input_dir) do
+    # The package is uploaded as a public CI artifact: refuse to package credentials.
+    Dir.glob("#{app.ui_test_scheme}_#{test_plan}_*.xctestrun").each do |xctestrun|
+      leaked = xctestrun_environment_variables(Plist.parse_xml(File.read(xctestrun)))
+        .flat_map { |env| UI_TEST_CREDENTIALS.keys.select { |key| !env[key].to_s.empty? } }
+        .uniq
+      UI.user_error!("#{xctestrun} contains values for #{leaked.join(", ")}. Credentials must not be built into test packages.") if !leaked.empty?
+    end
+
     FileUtils.cp_r("Debug-iphoneos/#{app.ui_test_scheme}-Runner.app", input_dir)
     sh("zip -r #{output_dir}/#{output_file} Debug-iphoneos #{app.ui_test_scheme}_#{test_plan}_*.xctestrun #{app.ui_test_scheme}-Runner.app")
   end
   puts("Instrumented tests packaged successfully into #{output_dir}/#{output_file}")
+end
+
+# The EnvironmentVariables dictionaries of every test target in a parsed .xctestrun: format version 2
+# lists the targets under TestConfigurations, version 1 at the top level.
+def xctestrun_environment_variables(xctestrun)
+  targets = if xctestrun.key?("TestConfigurations")
+    xctestrun["TestConfigurations"].flat_map { |configuration| configuration["TestTargets"] || [] }
+  else
+    xctestrun.except("__xctestrun_metadata__").values
+  end
+  targets.select { |target| target.is_a?(Hash) }.map { |target| target["EnvironmentVariables"] ||= {} }
+end
+
+# Writes the .xctestrun from a test package, with the UI test credentials added, to output_dir and
+# returns its path. Logs only the names of the variables, never their values.
+def write_xctestrun_with_credentials(test_package:, output_dir:)
+  missing = UI_TEST_CREDENTIALS.values.select { |name| ENV[name].to_s.empty? }
+  UI.user_error!("Missing environment variables for the UI test credentials: #{missing.join(", ")}") if !missing.empty?
+
+  entries = Zip::File.open(test_package) do |zip|
+    zip.entries.select { |entry| entry.name.end_with?(".xctestrun") && !entry.name.include?("/") }
+      .map { |entry| [entry.name, entry.get_input_stream.read] }
+  end
+  UI.user_error!("Expected one .xctestrun in #{test_package}, found #{entries.map(&:first)}") if entries.length != 1
+  name, content = entries.first
+  UI.user_error!("#{name} is not an XML property list") if !content.lstrip.start_with?("<?xml", "<!DOCTYPE", "<plist")
+
+  xctestrun = Plist.parse_xml(content)
+  environments = xctestrun_environment_variables(xctestrun)
+  UI.user_error!("#{name} has no test targets") if environments.empty?
+  environments.each do |env|
+    UI_TEST_CREDENTIALS.each { |key, source| env[key] = ENV[source] }
+  end
+
+  output_path = File.join(output_dir, name)
+  File.open(output_path, "w", 0o600) { |file| file.write(xctestrun.to_plist) }
+  UI.message("Added #{UI_TEST_CREDENTIALS.keys.join(", ")} to #{environments.length} test target(s) in #{output_path}")
+  output_path
 end
 
 def send_rest_request(url:, method:, payload:, user:, password:)
