@@ -38,12 +38,11 @@ sample_apps_dir = "#{File.expand_path("..")}/Examples"
   )
 ]
 @scripts_dir = "#{File.expand_path("..")}/scripts"
-@ui_tests_xcargs = "-allowProvisioningUpdates " \
-                   "TEST_API_JUDO_ID='#{ENV["JUDO_API_ID"]}' " \
-                   "TEST_API_TOKEN='#{ENV["JUDO_API_TOKEN"]}' " \
-                   "TEST_API_SECRET='#{ENV["JUDO_API_SECRET"]}' " \
-                   "RSA_PUBLIC_KEY='#{ENV["RSA_PUBLIC_KEY"]}' " \
-                   "RAVELIN_MOCK_SERVER_URL='#{ENV["RAVELIN_MOCK_SERVER_URL"]}'"
+# The test credentials must stay out of the build: Xcode writes them into the .xctestrun, and the test
+# packages are uploaded as public CI artifacts. They are set empty here because xcodebuild would otherwise
+# take same-named environment variables (CI sets RSA_PUBLIC_KEY, RAVELIN_MOCK_SERVER_URL and FABRICK3DS_*).
+# test_sample_app_firebase adds them when the tests run.
+@ui_tests_xcargs = "-allowProvisioningUpdates #{UI_TEST_CREDENTIALS.keys.map { |key| "#{key}=''" }.join(" ")}"
 @local_env_path = ".env.local"
 @default_sample_app_flavor = "obj-c"
 
@@ -333,25 +332,34 @@ platform :ios do
       next
     end
 
-    sh(
-      "gcloud firebase test ios run" \
-        " --test #{@fl_output_dir}/#{options[:app].ui_test_scheme}-#{options[:environment]}-#{options[:test_plan]}.zip" \
-        " --xcode-version 26.2" \
-        " --device model=iphone16pro,version=18.3" \
-        " --device model=iphonese3,version=26.3" \
-        " --record-video" \
-        " --results-bucket #{ENV["FIREBASE_TEST_RESULTS_BUCKET"]}" \
-        " --client-details=#{[
-          "matrixLabel=\"#{ENV["FIREBASE_MATRIX_LABEL"] || "Manual Trigger"}\"",
-          "app=\"#{options[:app].scheme}\"",
-          "environment=\"#{options[:environment]}\"",
-          "test_plan=\"#{options[:test_plan]}\"",
-          "project=JudoKit-iOS"
-        ].join(",")}" \
-        " --timeout=30m" \
-        " --num-flaky-test-attempts=1" \
-        " --async"
-    )
+    test_package = "#{@fl_output_dir}/#{options[:app].ui_test_scheme}-#{options[:environment]}-#{options[:test_plan]}.zip"
+
+    # The package holds no credentials, so hand Firebase a copy of its .xctestrun with them added.
+    # --xctestrun-file overrides the .xctestrun inside the package.
+    Dir.mktmpdir do |tmp_dir|
+      xctestrun_path = write_xctestrun_with_credentials(test_package: test_package, output_dir: tmp_dir)
+
+      sh(
+        "gcloud firebase test ios run" \
+          " --test #{test_package}" \
+          " --xctestrun-file #{xctestrun_path}" \
+          " --xcode-version 26.2" \
+          " --device model=iphone16pro,version=18.3" \
+          " --device model=iphonese3,version=26.3" \
+          " --record-video" \
+          " --results-bucket #{ENV["FIREBASE_TEST_RESULTS_BUCKET"]}" \
+          " --client-details=#{[
+            "matrixLabel=\"#{ENV["FIREBASE_MATRIX_LABEL"] || "Manual Trigger"}\"",
+            "app=\"#{options[:app].scheme}\"",
+            "environment=\"#{options[:environment]}\"",
+            "test_plan=\"#{options[:test_plan]}\"",
+            "project=JudoKit-iOS"
+          ].join(",")}" \
+          " --timeout=30m" \
+          " --num-flaky-test-attempts=1" \
+          " --async"
+      )
+    end
   end
 
   desc "Run instrumented tests for sample apps on BrowserStack"
