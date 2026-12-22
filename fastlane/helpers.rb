@@ -129,7 +129,7 @@ def package_instrumented_tests(app:, test_plan:, input_dir:, output_dir:, output
       leaked = xctestrun_environment_variables(Plist.parse_xml(File.read(xctestrun)))
         .flat_map { |env| UI_TEST_CREDENTIALS.keys.select { |key| !env[key].to_s.empty? } }
         .uniq
-      UI.user_error!("#{xctestrun} contains values for #{leaked.join(", ")}. Credentials must not be built into test packages.") if !leaked.empty?
+      FastlaneCore::UI.user_error!("#{xctestrun} contains values for #{leaked.join(", ")}. Credentials must not be built into test packages.") if !leaked.empty?
     end
 
     FileUtils.cp_r("Debug-iphoneos/#{app.ui_test_scheme}-Runner.app", input_dir)
@@ -153,26 +153,26 @@ end
 # returns its path. Logs only the names of the variables, never their values.
 def write_xctestrun_with_credentials(test_package:, output_dir:)
   missing = UI_TEST_CREDENTIALS.values.select { |name| ENV[name].to_s.empty? }
-  UI.user_error!("Missing environment variables for the UI test credentials: #{missing.join(", ")}") if !missing.empty?
+  FastlaneCore::UI.user_error!("Missing environment variables for the UI test credentials: #{missing.join(", ")}") if !missing.empty?
 
   entries = Zip::File.open(test_package) do |zip|
     zip.entries.select { |entry| entry.name.end_with?(".xctestrun") && !entry.name.include?("/") }
       .map { |entry| [entry.name, entry.get_input_stream.read] }
   end
-  UI.user_error!("Expected one .xctestrun in #{test_package}, found #{entries.map(&:first)}") if entries.length != 1
+  FastlaneCore::UI.user_error!("Expected one .xctestrun in #{test_package}, found #{entries.map(&:first)}") if entries.length != 1
   name, content = entries.first
-  UI.user_error!("#{name} is not an XML property list") if !content.lstrip.start_with?("<?xml", "<!DOCTYPE", "<plist")
+  FastlaneCore::UI.user_error!("#{name} is not an XML property list") if !content.lstrip.start_with?("<?xml", "<!DOCTYPE", "<plist")
 
   xctestrun = Plist.parse_xml(content)
   environments = xctestrun_environment_variables(xctestrun)
-  UI.user_error!("#{name} has no test targets") if environments.empty?
+  FastlaneCore::UI.user_error!("#{name} has no test targets") if environments.empty?
   environments.each do |env|
     UI_TEST_CREDENTIALS.each { |key, source| env[key] = ENV[source] }
   end
 
   output_path = File.join(output_dir, name)
   File.open(output_path, "w", 0o600) { |file| file.write(xctestrun.to_plist) }
-  UI.message("Added #{UI_TEST_CREDENTIALS.keys.join(", ")} to #{environments.length} test target(s) in #{output_path}")
+  FastlaneCore::UI.message("Added #{UI_TEST_CREDENTIALS.keys.join(", ")} to #{environments.length} test target(s) in #{output_path}")
   output_path
 end
 
@@ -251,7 +251,7 @@ def find_app_by_flavor(sample_apps:, flavor:)
 
   if app.nil?
     available_flavors = sample_apps.map(&:flavor).join(", ")
-    UI.user_error!("App with flavor '#{flavor}' not found. Available flavors: #{available_flavors}")
+    FastlaneCore::UI.user_error!("App with flavor '#{flavor}' not found. Available flavors: #{available_flavors}")
   end
 
   app
